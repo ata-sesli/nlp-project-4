@@ -98,6 +98,7 @@ or `pandas.read_csv(path, sep="\t", quoting=3, keep_default_na=False)`.
 | `data/flores/` | FLORES-200 dev/devtest for `uzn_Latn`, `tur_Latn`, `eng_Latn`, one sentence per line (not in git) |
 | `outputs/` | System outputs, one file per system and direction; the format is in [outputs/README.md](outputs/README.md) |
 | `tests/` | pytest tests for the normalization and cleaning |
+| `contributions/` | One file per team member: what they did, in which files, with which results |
 
 ## Reproducing
 
