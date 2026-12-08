@@ -1,0 +1,21 @@
+# Python and tooling caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+
+# Downloads and model caches (rebuilt by data/get_raw.py; LaBSE scores cache)
+.cache/
+data/raw/
+
+# FLORES-200 test sentences: kept off crawlable sites so they do not end up in
+# future training data. data/get_raw.py downloads them.
+data/flores/
+
+# Model weights (published on Hugging Face, not in git)
+*.pt
+*.ckpt
+*.safetensors
+*.bin
