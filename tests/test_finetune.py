@@ -156,3 +156,54 @@ def test_default_run_name():
     assert F.default_run_name("uz-tr") == "D2_uz-tr"
     assert F.default_run_name("both") == "M_both"
     assert F.default_run_name("uz-tr", "no-tanzil") == "D2_uz-tr_no-tanzil"
+
+
+# --- model card (finetune/push_to_hub.py) ---
+
+from finetune import push_to_hub as H  # noqa: E402
+
+SUMMARY = {
+    "direction": "uz-tr",
+    "settings": {"lr": 5e-5, "epochs": 3, "batch_size": 32, "grad_accum": 1, "effective_batch": 32,
+                 "max_len": 192, "warmup_steps": 500, "weight_decay": 0.01, "label_smoothing": 0.1,
+                 "eval_steps": 500, "patience": 4, "seed": 42, "bf16": True},
+    "data": {"excluded_corpora": [], "train_pairs": 108808, "train_examples": 108700, "train_dropped": 108},
+    "steps_per_epoch": 3398, "steps_done": 4000, "stopped_early": True,
+    "best": {"step": 2000, "chrf": 53.1, "chrf_uz-tr": 53.1},
+    "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+    "hardware": "NVIDIA A100-SXM4-40GB", "train_minutes": 41.0,
+}
+LOG = [{"step": "0", "chrf_uz-tr": "50.2"}, {"step": "2000", "chrf_uz-tr": "53.1"}]
+
+
+def test_parse_devtest():
+    assert H.parse_devtest(["uz-tr:21.4:52.3", "tr-uz:15:50"]) == {
+        "uz-tr": {"bleu": 21.4, "chrf": 52.3}, "tr-uz": {"bleu": 15.0, "chrf": 50.0}}
+    with pytest.raises(ValueError):
+        H.parse_devtest(["uz-tr:21.4"])
+
+
+def test_model_card_sections_and_numbers():
+    card = H.render_card("akifkulll/test", SUMMARY, LOG)
+    assert card.startswith("---\nlanguage:\n- uz\n- tr\nlicense: cc-by-nc-4.0\n")
+    for heading in ("## Usage", "## Training data", "## Training", "## Results", "## Limitations"):
+        assert heading in card
+    assert "| uz-tr | 50.2 | 53.1 |" in card  # step 0 vs kept checkpoint
+    assert "| uz-tr | to be added | to be added |" in card  # devtest not run yet
+    assert "Tanzil (Quran translations) is 56% of the training pairs" in card
+    assert "benchmark NLLB-200 was developed on" in card
+    assert 'src_lang="uzn_Latn"' in card and 'convert_tokens_to_ids("tur_Latn")' in card
+    assert "hf_" not in card  # no token in the card
+
+
+def test_model_card_devtest_both_directions_and_exclusion():
+    summary = {**SUMMARY, "direction": "both",
+               "data": {**SUMMARY["data"], "excluded_corpora": ["Tanzil"]},
+               "best": {"step": 3000, "chrf": 52.0, "chrf_uz-tr": 53.0, "chrf_tr-uz": 51.0}}
+    log = [{"step": "0", "chrf_uz-tr": "50.0", "chrf_tr-uz": "48.0"}]
+    card = H.render_card("akifkulll/m", summary, log, {"uz-tr": {"bleu": 20.0, "chrf": 52.5}}, "sig")
+    assert "both directions" in card
+    assert "| tr-uz | 48.0 | 51.0 |" in card
+    assert "| uz-tr | 20.0 | 52.5 |" in card and "| tr-uz | to be added | to be added |" in card
+    assert "| Tanzil |" not in card and "Left out for this model: Tanzil." in card
+    assert "BLEU signature: `sig`" in card
