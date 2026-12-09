@@ -1,0 +1,21 @@
+id	phenomenon	src_a	src_b	expected_a	expected_b	check_a	check_b
+neg1	negation	Men bugun maktabga bordim.	Men bugun maktabga bormadim.	Bugün okula gittim.	Bugün okula gitmedim.	gittim	gitmedim
+neg2	negation	U kitobni o'qiydi.	U kitobni o'qimaydi.	O kitabı okuyor.	O kitabı okumuyor.	oku(r|yor|yacak)	okum(uyor|az|ayacak)
+neg3	negation	Biz bu filmni ko'rdik.	Biz bu filmni ko'rmadik.	Bu filmi izledik.	Bu filmi izlemedik.	(izledik|gördük|seyrettik)	(izlemedik|görmedik|seyretmedik)
+neg4	negation	Ular ertaga keladi.	Ular ertaga kelmaydi.	Onlar yarın gelecek.	Onlar yarın gelmeyecek.	gel(ecek|ir|iyor)	gelm(eyecek|ez|iyor)
+neg5	negation	Bu ovqat mazali.	Bu ovqat mazali emas.	Bu yemek lezzetli.	Bu yemek lezzetli değil.	(lezzetli|güzel|tatlı)(?!\s+değil)	değil
+tense1	tense	Men xat yozdim.	Men xat yozaman.	Mektup yazdım.	Mektup yazacağım.	yazdım	yaz(arım|acağım|ıyorum)
+tense2	tense	U uyga ketdi.	U uyga ketyapti.	O eve gitti.	O eve gidiyor.	gitti	gidiyor
+tense3	tense	Biz Toshkentda yashadik.	Biz Toshkentda yashaymiz.	Taşkent'te yaşadık.	Taşkent'te yaşıyoruz.	yaşadık	(yaşıyoruz|yaşarız|yaşayacağız)
+tense4	tense	Ular uyni sotishdi.	Ular uyni sotishadi.	Evi sattılar.	Evi satacaklar.	sattı	sat(acak|ar|ıyor)
+tense5	tense	Akam futbol o'ynadi.	Akam futbol o'ynaydi.	Ağabeyim futbol oynadı.	Ağabeyim futbol oynar.	oynadı	oyn(ar|uyor|ayacak)
+person1	person	Men ishga kech qoldim.	U ishga kech qoldi.	İşe geç kaldım.	İşe geç kaldı.	kaldım	kaldı\b
+person2	person	Biz kitob sotib oldik.	Ular kitob sotib olishdi.	Kitap satın aldık.	Kitap satın aldılar.	aldık	(aldılar|onlar\b.*\baldı\b)
+person3	person	Men choy ichaman.	Biz choy ichamiz.	Çay içerim.	Çay içeriz.	iç(erim|iyorum|eceğim)	iç(eriz|iyoruz|eceğiz)
+person4	person	Mening ukam shifokor.	Uning ukasi shifokor.	Kardeşim doktor.	Onun kardeşi doktor.	kardeşim\b	kardeşi\b
+person5	person	Men javobni bilaman.	Ular javobni bilishadi.	Cevabı biliyorum.	Cevabı biliyorlar.	bil(iyorum|irim)	bil(iyorlar|irler)
+formality1	siz/sen	Sen qayerdan kelding?	Siz qayerdan keldingiz?	Nereden geldin?	Nereden geldiniz?	geldin\b	geldiniz
+formality2	siz/sen	Sen charchagan ko'rinasan.	Siz charchagan ko'rinasiz.	Yorgun görünüyorsun.	Yorgun görünüyorsunuz.	(sun|sün|sın|sin)\b	(sunuz|sünüz|sınız|siniz)\b
+formality3	siz/sen	Ertaga menga qo'ng'iroq qil.	Ertaga menga qo'ng'iroq qiling.	Yarın beni ara.	Yarın beni arayın.	\b(ara|et)\b	\b(arayın|edin)\b
+formality4	siz/sen	Sening isming nima?	Sizning ismingiz nima?	Adın ne?	Adınız ne?	\b(adın|ismin)\b	\b(adınız|isminiz)\b
+formality5	siz/sen	Sen bu yerda o'tir.	Siz bu yerda o'tiring.	Sen burada otur.	Siz burada oturun.	\botur\b	\boturun(uz)?\b
