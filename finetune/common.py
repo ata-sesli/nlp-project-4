@@ -5,8 +5,10 @@ a network connection or a model download.
 """
 
 import csv
+import json
 import math
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Iterable, Sequence
 
@@ -188,3 +190,54 @@ def default_run_name(direction: str, tag: str = "") -> str:
     """D2_uz-tr, D2_tr-uz or M_both, plus an optional tag (D2_uz-tr_no-tanzil)."""
     name = "M_both" if direction == "both" else f"D2_{direction}"
     return f"{name}_{tag}" if tag else name
+
+
+def utc_now() -> str:
+    """The current time in UTC, e.g. 2026-12-10T14:03:22+00:00 (the date every run record carries)."""
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def repo_path(path: Path) -> str:
+    """A path relative to the repository root when it is inside it, with forward slashes."""
+    path = Path(path).resolve()
+    return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.as_posix()
+
+
+def record_path(output: Path) -> Path:
+    """Where the run record of an output file goes: outputs/D2_uz-tr.txt -> outputs/D2_uz-tr.json."""
+    return Path(output).with_suffix(".json")
+
+
+def run_record(*, model: str, direction: str, input_path: Path, output_path: Path, lines: int,
+               num_beams: int, max_new_tokens: int, batch_size: int, bf16: bool, seed: int,
+               date: str, seconds: float, hardware: str, versions: dict) -> dict:
+    """What a translation run used: model, decoding settings, seed and date, next to its output."""
+    src, tgt = direction.split("-")
+    return {
+        "model": model,
+        "direction": direction,
+        "src_lang": LANG[src],
+        "tgt_lang": LANG[tgt],
+        "input": repo_path(input_path),
+        "output": repo_path(output_path),
+        "lines": lines,
+        "decoding": {
+            "method": "beam search" if num_beams > 1 else "greedy",
+            "num_beams": num_beams,
+            "do_sample": False,
+            "max_new_tokens": max_new_tokens,
+            "forced_bos_token": LANG[tgt],
+            "batch_size": batch_size,
+            "bf16": bf16,
+        },
+        "seed": seed,
+        "date": date,
+        "seconds": round(seconds, 1),
+        "hardware": hardware,
+        "versions": versions,
+    }
+
+
+def write_record(path: Path, record: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

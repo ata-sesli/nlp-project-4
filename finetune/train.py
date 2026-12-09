@@ -42,7 +42,7 @@ sys.path.insert(0, str(ROOT))
 from finetune.common import (  # noqa: E402
     BASE_MODEL, DEV_TSV, DIRECTIONS, FLORES_DIR, LANG, LOGS_DIR, RUNS_DIR, TRAIN_TSV,
     BestTracker, append_log, build_examples, default_run_name, eval_directions, flores_file,
-    group_by_langs, read_lines, read_pairs, start_log, steps_per_epoch, within_max_len,
+    group_by_langs, read_lines, read_pairs, start_log, steps_per_epoch, utc_now, within_max_len,
 )
 from finetune.translate import translate_lines  # noqa: E402
 
@@ -186,6 +186,7 @@ def main(argv=None) -> None:
     args = parse_args(argv)
     set_seed(args.seed)
     started = time.time()
+    started_at = utc_now()
 
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     train_rows = read_pairs(args.train_file, exclude_corpora=args.exclude_corpus)
@@ -274,6 +275,8 @@ def main(argv=None) -> None:
         # step and FLORES-200 dev chrF (greedy) of the kept checkpoint, per direction and their mean
         "best": json.loads((callback.best_dir / "best.json").read_text(encoding="utf-8")),
         "chrf_signature": callback.signature,
+        "started": started_at,
+        "finished": utc_now(),
         "train_minutes": round((time.time() - started) / 60, 1),
         "hardware": torch.cuda.get_device_name(0) if torch.cuda.is_available() else platform.processor() or "cpu",
         "versions": {"torch": torch.__version__, "transformers": transformers.__version__,

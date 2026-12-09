@@ -17,7 +17,7 @@ translated once per system, after the settings are final.
 |------|----------|
 | `common.py` | Helpers without torch: reading the TSVs, building uz→tr / tr→uz / both examples, the length filter, one-line outputs with a line-count check, the evaluation log |
 | `train.py` | Training; checkpoint selection by FLORES-200 dev chrF; writes `logs/<run>.csv` and `logs/<run>.json` |
-| `translate.py` | Translates a file line by line (beam 4) into the `outputs/` format |
+| `translate.py` | Translates a file line by line (beam 4) into the `outputs/` format, with a run record next to it |
 | `push_to_hub.py` | Uploads a model with a generated model card; `--card-only` updates the card alone |
 | `colab.ipynb` | The whole run on Colab: install, FLORES-200, smoke test, training, translation, upload |
 | `logs/` | One CSV (every evaluation) and one JSON (settings, data counts, best checkpoint, hardware, versions) per run |
@@ -45,6 +45,10 @@ python finetune/translate.py --devtest --model finetune/runs/D2_uz-tr/best --dir
 huggingface-cli login   # once; the scripts never contain a token
 python finetune/push_to_hub.py --run_name D2_uz-tr --repo_id akifkulll/nllb-600m-uz-tr-opus --private
 ```
+
+Every translation run writes a record next to its output (`outputs/D2_uz-tr.txt` -> `outputs/D2_uz-tr.json`):
+model, decoding settings (beam 4, max_new_tokens, forced target tag), seed, date (UTC), hardware and library versions.
+Training summaries (`finetune/logs/<run>.json`) carry the start and end time of the run.
 
 `python finetune/train.py --help` lists every option. `--max_steps`, `--max_train_pairs` and `--flores_limit` are for
 quick checks only.

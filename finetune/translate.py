@@ -12,19 +12,26 @@ Usage (from the repository root):
 
 FLORES-200 devtest is the test set: every system translates it once, after its settings are
 fixed on dev. The script refuses a devtest input unless --devtest is given.
+
+Next to the output it writes a run record (outputs/D2_uz-tr.txt -> outputs/D2_uz-tr.json):
+the model, the decoding settings, the seed, the date (UTC), the hardware and library versions.
 """
 
 import argparse
+import platform
 import sys
 import time
 from pathlib import Path
 
 import torch
+import transformers
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from finetune.common import LANG, read_lines, translate_in_length_order, write_lines  # noqa: E402
+from finetune.common import (  # noqa: E402
+    LANG, read_lines, record_path, run_record, translate_in_length_order, utc_now, write_lines, write_record,
+)
 
 
 def pick_device(name: str = "auto") -> torch.device:
@@ -89,6 +96,7 @@ def main() -> None:
     p.add_argument("--batch_size", type=int, default=32)
     p.add_argument("--bf16", action="store_true", help="bf16 autocast on GPU (final outputs: leave off)")
     p.add_argument("--device", default="auto")
+    p.add_argument("--seed", type=int, default=42, help="recorded; beam search itself is deterministic")
     p.add_argument("--devtest", action="store_true", help="allow FLORES-200 devtest input (the one final run)")
     args = p.parse_args()
 
@@ -96,6 +104,8 @@ def main() -> None:
         sys.exit("FLORES-200 devtest is the test set: run it once, after the settings are final, with --devtest.")
 
     src, tgt = args.direction.split("-")
+    torch.manual_seed(args.seed)
+    date = utc_now()
     lines = read_lines(args.input)
     device = pick_device(args.device)
     tokenizer, model = load(args.model, device)
@@ -105,8 +115,18 @@ def main() -> None:
         model, tokenizer, lines, LANG[src], LANG[tgt], batch_size=args.batch_size,
         num_beams=args.beams, max_new_tokens=args.max_new_tokens, bf16=args.bf16,
     )
+    seconds = time.time() - start
     write_lines(args.output, hyps, expected=len(lines))
-    print(f"wrote {args.output} ({len(hyps)} lines, {time.time() - start:.0f} s)")
+    record = run_record(
+        model=args.model, direction=args.direction, input_path=args.input, output_path=args.output,
+        lines=len(lines), num_beams=args.beams, max_new_tokens=args.max_new_tokens,
+        batch_size=args.batch_size, bf16=args.bf16, seed=args.seed, date=date, seconds=seconds,
+        hardware=torch.cuda.get_device_name(0) if device.type == "cuda" else platform.processor() or "cpu",
+        versions={"torch": torch.__version__, "transformers": transformers.__version__,
+                  "python": platform.python_version()},
+    )
+    write_record(record_path(args.output), record)
+    print(f"wrote {args.output} ({len(hyps)} lines, {seconds:.0f} s) and {record_path(args.output)}")
 
 
 if __name__ == "__main__":

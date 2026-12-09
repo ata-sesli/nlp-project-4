@@ -207,3 +207,30 @@ def test_model_card_devtest_both_directions_and_exclusion():
     assert "| uz-tr | 20.0 | 52.5 |" in card and "| tr-uz | to be added | to be added |" in card
     assert "| Tanzil |" not in card and "Left out for this model: Tanzil." in card
     assert "BLEU signature: `sig`" in card
+
+
+def test_record_path_sits_next_to_the_output():
+    assert F.record_path(Path("outputs/D2_uz-tr.txt")) == Path("outputs/D2_uz-tr.json")
+    assert F.record_path(Path("contrast/outputs/M.txt")) == Path("contrast/outputs/M.json")
+
+
+def test_run_record_has_decoding_seed_and_date(tmp_path: Path):
+    date = F.utc_now()
+    assert date.endswith("+00:00") and date[:4].isdigit()
+    record = F.run_record(
+        model="akifkulll/nllb-600m-uz-tr-opus", direction="tr-uz",
+        input_path=F.ROOT / "data" / "flores" / "devtest.tur_Latn", output_path=tmp_path / "D2_tr-uz.txt",
+        lines=1012, num_beams=4, max_new_tokens=256, batch_size=32, bf16=False, seed=42,
+        date=date, seconds=61.234, hardware="NVIDIA A100-SXM4-40GB", versions={"torch": "2.14.1"},
+    )
+    assert record["src_lang"] == "tur_Latn" and record["tgt_lang"] == "uzn_Latn"
+    assert record["input"] == "data/flores/devtest.tur_Latn"  # relative to the repository root
+    assert record["decoding"] == {
+        "method": "beam search", "num_beams": 4, "do_sample": False, "max_new_tokens": 256,
+        "forced_bos_token": "uzn_Latn", "batch_size": 32, "bf16": False,
+    }
+    assert record["seed"] == 42 and record["date"] == date and record["seconds"] == 61.2
+    path = F.record_path(tmp_path / "D2_tr-uz.txt")
+    F.write_record(path, record)
+    import json
+    assert json.loads(path.read_text(encoding="utf-8")) == record
