@@ -84,6 +84,8 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--bf16", action="store_true", help="bf16 mixed precision (A100)")
     p.add_argument("--exclude_corpus", action="append", default=[], help="drop a corpus, e.g. Tanzil (repeatable)")
     p.add_argument("--eval_batch_size", type=int, default=64)
+    p.add_argument("--loss_eval_batch_size", type=int, default=16,
+                   help="batch size for the dev-loss pass; its full-vocabulary logits need ~6 GB per 32 x 192 tokens")
     p.add_argument("--eval_max_new_tokens", type=int, default=256)
     p.add_argument("--train_file", type=Path, default=TRAIN_TSV)
     p.add_argument("--dev_file", type=Path, default=DEV_TSV)
@@ -216,7 +218,7 @@ def main(argv=None) -> None:
         num_train_epochs=args.epochs,
         max_steps=args.max_steps,
         per_device_train_batch_size=args.batch_size,
-        per_device_eval_batch_size=args.eval_batch_size,
+        per_device_eval_batch_size=args.loss_eval_batch_size,
         gradient_accumulation_steps=args.grad_accum,
         warmup_steps=args.warmup_steps,
         weight_decay=args.weight_decay,

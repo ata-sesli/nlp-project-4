@@ -56,7 +56,7 @@ quick checks only.
 | optimizer | AdamW, lr 5e-5, linear decay after 500 warmup steps | a common, safe learning rate for fully fine-tuning a 600M model; warmup avoids large first updates |
 | weight decay | 0.01 | |
 | label smoothing | 0.1 | what NLLB-200 itself was trained with; makes the model less over-confident on 109k pairs |
-| effective batch | 32 (32 × 1 on a 40 or 80 GB A100; 16 × 2 if memory runs out) | |
+| effective batch | 32 (the reported runs used 16 × 2 on a 40 GB A100; 32 × 1 also fits on 80 GB). The dev-loss pass uses batch 16 (`--loss_eval_batch_size`) because its full-vocabulary logits are large | |
 | epochs | at most 3, with early stopping | |
 | max_len | 192 tokens; longer pairs are **dropped**, not truncated | see below |
 | evaluation | FLORES-200 dev chrF, greedy decoding, at step 0 and every 500 steps (1000 for M) | step 0 is the model before fine-tuning, the baseline every later score is compared with |
