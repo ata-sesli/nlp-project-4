@@ -84,7 +84,7 @@ or `pandas.read_csv(path, sep="\t", quoting=3, keep_default_na=False)`.
 | Path | Contents |
 |------|----------|
 | `LICENSE` | Apache-2.0, covers the code only |
-| `requirements.txt` | Pinned Python packages for the data pipeline, the fine-tuning and the tests |
+| `requirements.txt` | Pinned Python packages for the data pipeline, the fine-tuning, D3, the judge and the tests |
 | `pytest.ini` | pytest configuration (repo root on the import path, tests in `tests/`) |
 | `data/README.md` | Data sources, versions, licenses, citations, and why TIL and the mined pairs are not used |
 | `data/get_raw.py` | Downloads every raw input (OPUS, X-WMT, FLORES-200, OpenLID) into `data/raw/`, pinned by version and SHA-256; writes the FLORES-200 files we use to `data/flores/` |
@@ -97,8 +97,11 @@ or `pandas.read_csv(path, sep="\t", quoting=3, keep_default_na=False)`.
 | `data/raw/` | Downloads (not in git) |
 | `data/flores/` | FLORES-200 dev/devtest for `uzn_Latn`, `tur_Latn`, `eng_Latn`, one sentence per line (not in git) |
 | `outputs/` | System outputs, one file per system and direction; the format is in [outputs/README.md](outputs/README.md) |
-| `tests/` | pytest tests for the normalization, cleaning, contrast tests and fine-tuning helpers |
+| `tests/` | pytest tests for the normalization, cleaning, contrast tests, fine-tuning helpers, D3 and the judge (fake data: no download, no API key, no GPU) |
 | `finetune/` | Fine-tuning NLLB-200 for systems D2 and M: training, translation, Hugging Face upload, Colab notebook, training logs; see [finetune/README.md](finetune/README.md) |
+| `d3/` | D3: LSTM encoder-decoder with Bahdanau attention, trained from scratch on `data/clean/train.tsv`, one model for both directions; code, model card and run logs in `d3/results/` (see [d3/README.md](d3/README.md)) |
+| `judge/` | The 3-round LLM judge, trust tests, sealed A/B keys, human review sheets and Cohen's kappa; frozen items and results (see [judge/README.md](judge/README.md)) |
+| `notebooks/` | Kaggle notebooks: `kaggle_d3.ipynb` (GPU) and `kaggle_judge.ipynb` (no GPU) |
 | `contrast/` | Contrast tests: 20 Uzbek sentence pairs (negation, tense, person, siz/sen), the scorer and its results; see [contrast/README.md](contrast/README.md) |
 | `docs/motivation.md` | Who needs Uzbek–Turkish translation, how little parallel data exists, what the English pivot loses |
 | `contributions/` | One file per team member: what they did, in which files, with which results |
