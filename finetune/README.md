@@ -82,20 +82,20 @@ are dropped because a truncated source teaches the model to invent the missing p
 it to stop mid-sentence. The number dropped is in `logs/<run>.json`.
 
 **Why early stopping and frequent evaluation.** More than half of the training pairs are Tanzil (Quran translations)
-and another 13% are software strings, while FLORES-200 is news- and Wikipedia-style text. We expect the dev.tsv loss to
-keep falling while FLORES-200 chrF peaks early and then drops as the model drifts toward the training domains.
+and another 13% are software strings, while FLORES-200 is news- and Wikipedia-style text. We expected the dev.tsv loss
+to keep falling while FLORES-200 chrF peaks early; the runs show exactly that (see Results).
 
-### Steps and time (A100, bf16)
+### Steps and time (A100 40 GB, bf16)
 
-| Run | Examples | Steps per epoch | Steps (3 epochs) | Evaluations | Expected time |
+| Run | Examples after the length filter | Steps per epoch | At most (3 epochs) | Evaluations | Measured time |
 |---|---:|---:|---:|---|---|
-| D2 uz-tr | 108,808 | 3,401 | 10,203 | step 0 + every 500 | ~50–75 min |
-| D2 tr-uz | 108,808 | 3,401 | 10,203 | step 0 + every 500 | ~50–75 min |
-| M (both) | 217,616 | 6,801 | 20,403 | step 0 + every 1000, both directions | ~1.5–2.2 h |
-| D2 uz-tr without Tanzil (optional) | 48,069 | 1,503 | 4,509 | step 0 + every 500 | ~35–40 min |
+| D2 uz-tr | 108,668 | 3,396 | 10,188 | step 0 + every 500 | 23.7 min (stopped at 3,500) |
+| D2 tr-uz | 108,668 | 3,396 | 10,188 | step 0 + every 500 | 57.3 min (stopped at 8,500) |
+| M (both) | 217,336 | 6,792 | 20,376 | step 0 + every 1000, both directions | 47.9 min (stopped at 7,000) |
 
-The times assume 3–5 steps per second and about a minute per evaluation (two for M); early stopping usually ends a run
-sooner. The smoke test cell of the notebook measures the real speed first.
+Training ran at about 4 steps per second, 2.5 including the evaluations (about 1.2 minutes per FLORES-200 dev
+evaluation, 2.4 for M with both directions). A run without Tanzil was prepared in the notebook but not run: the team kept the
+religious data so that D2, M and D3 train on the same file.
 
 ## Implementation notes (transformers 5.27)
 
@@ -131,7 +131,9 @@ beam 4, run once per system after the settings were fixed.
 | M | A100 40 GB, bf16, 47.9 min | 7,000 of 20,376 | 3,000 | yes |
 
 Trained on 9–10 December 2026 with effective batch 32 (16 × 2). The devtest and contrast translations were made on
-10 December 2026 on an NVIDIA L4 (fp32, beam 4, max_new_tokens 256).
+10 December 2026 on an NVIDIA L4 (fp32, beam 4, max_new_tokens 256); each output's run record (`outputs/*.json`,
+`contrast/outputs/*.json`) has the details. Its `model` field is the checkpoint folder on Colab
+(`runs/<run>/best`), the same weights that were uploaded to the Hugging Face repository in the table.
 
 What the runs show:
 
