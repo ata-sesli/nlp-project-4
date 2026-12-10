@@ -109,11 +109,41 @@ sooner. The smoke test cell of the notebook measures the real speed first.
 
 ## Results
 
-To be filled in after training. FLORES-200 dev chrF is greedy (checkpoint selection); devtest is beam 4, run once.
+FLORES-200 dev chrF is greedy decoding (checkpoint selection); step 0 is the model before fine-tuning. Devtest is
+beam 4, run once per system after the settings were fixed.
 
 | Run | dev chrF, step 0 | dev chrF, best (step) | devtest BLEU | devtest chrF | Hugging Face |
 |---|---:|---:|---:|---:|---|
-| D2 uz-tr | | | | | `akifkulll/nllb-600m-uz-tr-opus` |
-| D2 tr-uz | | | | | `akifkulll/nllb-600m-tr-uz-opus` |
-| M uz-tr | | | | | `akifkulll/nllb-600m-uz-tr-bidirectional` |
-| M tr-uz | | | | | (same model) |
+| D2 uz-tr | 46.35 | 48.08 (1,500) | 15.11 | 48.83 | [akifkulll/nllb-600m-uz-tr-opus](https://huggingface.co/akifkulll/nllb-600m-uz-tr-opus) |
+| D2 tr-uz | 45.83 | 49.11 (6,500) | 13.47 | 50.27 | [akifkulll/nllb-600m-tr-uz-opus](https://huggingface.co/akifkulll/nllb-600m-tr-uz-opus) |
+| M uz-tr | 46.35 | 47.86 (3,000) | 14.75 | 48.49 | [akifkulll/nllb-600m-uz-tr-bidirectional](https://huggingface.co/akifkulll/nllb-600m-uz-tr-bidirectional) |
+| M tr-uz | 45.83 | 48.45 (3,000) | 12.58 | 49.78 | (same model) |
+
+- BLEU: `nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0`
+- chrF: `nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0`
+- These are the numbers of the notebook's sacreBLEU call, used in the model cards; the team's results table comes from
+  the shared scoring script. The devtest score of NLLB without fine-tuning is the D1 system there.
+
+| Run | Training | Steps (of at most 3 epochs) | Best step | Stopped early |
+|---|---|---:|---:|---|
+| D2 uz-tr | A100 40 GB, bf16, 23.7 min | 3,500 of 10,188 | 1,500 | yes |
+| D2 tr-uz | A100 40 GB, bf16, 57.3 min | 8,500 of 10,188 | 6,500 | yes |
+| M | A100 40 GB, bf16, 47.9 min | 7,000 of 20,376 | 3,000 | yes |
+
+Trained on 9–10 December 2026 with effective batch 32 (16 × 2). The devtest and contrast translations were made on
+10 December 2026 on an NVIDIA L4 (fp32, beam 4, max_new_tokens 256).
+
+What the runs show:
+
+- Fine-tuning helps Turkish → Uzbek about twice as much as Uzbek → Turkish (+3.3 vs +1.7 dev chrF): NLLB is weaker at
+  writing Uzbek, and the training data writes Uzbek apostrophes the way FLORES-200 does.
+- Uzbek → Turkish gains most of its improvement in the first 500 steps; Turkish → Uzbek keeps improving for about two
+  epochs. Early stopping ended all three runs before the third epoch.
+- The dev loss (on the OPUS dev split) keeps falling after FLORES chrF stops improving: the model keeps fitting the
+  OPUS style, which no longer helps on FLORES. This is why checkpoints are chosen on FLORES chrF and not on loss.
+- M is within 0.5 chrF of D2 in both directions on devtest, with one model instead of two.
+- BLEU (13–15) is much lower than chrF (49–50): both languages are agglutinative, and BLEU counts *okula* and
+  *okulda* as different words.
+- Contrast tests (`python contrast/contrast.py score`): D2 passes 18 of 20 pairs, M 17. Both fail one negation pair
+  (*o'qimaydi* → *okumamıştır*, wrong tense) and one tense pair, where *akam* (my elder brother) also becomes
+  *kardeşim*; M also loses one *siz/sen* difference.
