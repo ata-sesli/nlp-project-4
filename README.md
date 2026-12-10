@@ -84,7 +84,7 @@ or `pandas.read_csv(path, sep="\t", quoting=3, keep_default_na=False)`.
 | Path | Contents |
 |------|----------|
 | `LICENSE` | Apache-2.0, covers the code only |
-| `requirements.txt` | Pinned Python packages for the data pipeline and the tests |
+| `requirements.txt` | Pinned Python packages for the data pipeline, the fine-tuning and the tests |
 | `pytest.ini` | pytest configuration (repo root on the import path, tests in `tests/`) |
 | `data/README.md` | Data sources, versions, licenses, citations, and why TIL and the mined pairs are not used |
 | `data/get_raw.py` | Downloads every raw input (OPUS, X-WMT, FLORES-200, OpenLID) into `data/raw/`, pinned by version and SHA-256; writes the FLORES-200 files we use to `data/flores/` |
@@ -97,7 +97,8 @@ or `pandas.read_csv(path, sep="\t", quoting=3, keep_default_na=False)`.
 | `data/raw/` | Downloads (not in git) |
 | `data/flores/` | FLORES-200 dev/devtest for `uzn_Latn`, `tur_Latn`, `eng_Latn`, one sentence per line (not in git) |
 | `outputs/` | System outputs, one file per system and direction; the format is in [outputs/README.md](outputs/README.md) |
-| `tests/` | pytest tests for the normalization and cleaning |
+| `tests/` | pytest tests for the normalization, cleaning, contrast tests and fine-tuning helpers |
+| `finetune/` | Fine-tuning NLLB-200 for systems D2 and M: training, translation, Hugging Face upload, Colab notebook, training logs; see [finetune/README.md](finetune/README.md) |
 | `contrast/` | Contrast tests: 20 Uzbek sentence pairs (negation, tense, person, siz/sen), the scorer and its results; see [contrast/README.md](contrast/README.md) |
 | `docs/motivation.md` | Who needs Uzbek–Turkish translation, how little parallel data exists, what the English pivot loses |
 | `contributions/` | One file per team member: what they did, in which files, with which results |

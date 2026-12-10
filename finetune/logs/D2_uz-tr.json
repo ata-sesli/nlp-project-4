@@ -1,0 +1,52 @@
+{
+  "run_name": "D2_uz-tr",
+  "direction": "uz-tr",
+  "base_model": "facebook/nllb-200-distilled-600M",
+  "settings": {
+    "lr": 5e-05,
+    "epochs": 3,
+    "batch_size": 16,
+    "grad_accum": 2,
+    "effective_batch": 32,
+    "max_len": 192,
+    "warmup_steps": 500,
+    "weight_decay": 0.01,
+    "label_smoothing": 0.1,
+    "lr_scheduler": "linear",
+    "optimizer": "AdamW",
+    "eval_steps": 500,
+    "patience": 4,
+    "seed": 42,
+    "bf16": true,
+    "eval_decoding": "greedy",
+    "max_steps": -1,
+    "max_train_pairs": 0,
+    "flores_limit": 0
+  },
+  "data": {
+    "train_file": "data/clean/train.tsv",
+    "excluded_corpora": [],
+    "train_pairs": 108808,
+    "train_examples": 108668,
+    "train_dropped": 140,
+    "dev_examples": 1992,
+    "dev_dropped": 8
+  },
+  "steps_per_epoch": 3396,
+  "steps_done": 3500,
+  "stopped_early": true,
+  "best": {
+    "step": 1500,
+    "chrf": 48.08,
+    "chrf_uz-tr": 48.08
+  },
+  "chrf_signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0",
+  "train_minutes": 23.7,
+  "hardware": "NVIDIA A100-SXM4-40GB",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.0",
+    "sacrebleu": "2.6.0",
+    "python": "3.13.18"
+  }
+}

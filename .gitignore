@@ -19,3 +19,6 @@ data/flores/
 *.ckpt
 *.safetensors
 *.bin
+
+# Fine-tuning runs: best checkpoint, tokenizer and config (weights go to Hugging Face)
+finetune/runs/
