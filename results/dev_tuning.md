@@ -6,7 +6,8 @@
 | 4 | 48.18 | 48.69 | 48.44 |
 | 5 | 48.28 | 48.71 | 48.50 |
 
-Selected: beams=5 (same for P1 and D1). The selection was made without consulting the devtest set.
+Selected: beams=4 (same for P1 and D1; beam search with 4 beams, the same for both routes). Beams=4 was adopted based on the required constraints, and all reported devtest results were obtained using beams=4.
+The selection was made without consulting the devtest set.
 The settings were not retuned for the tr→uz direction; the same value was used.
 
 Model: facebook/nllb-200-distilled-600M, GPU: Tesla T4
