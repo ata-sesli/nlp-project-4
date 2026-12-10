@@ -1,0 +1,68 @@
+{
+  "created_utc": "2026-12-10T12:32:40Z",
+  "data": "team clean data (data/clean.py), used as it is",
+  "team_commit": "f88f26767863fb2a4b8454b3a388fa259aab456b",
+  "team_files_sha256": {
+    "train.tsv": "d55b34c968ef00717376dde1f4e1b0b7fe85bf42b602f86b59c37353a105d4d1",
+    "dev.tsv": "a8b5a8f1e11b311e7fb1a1ff129fe968d77554e21d5d1b0688bd50bb146fcae5"
+  },
+  "input_pairs": 108808,
+  "kept_pairs": 108808,
+  "removed": {},
+  "removed_total": 0,
+  "pairs_per_corpus": {
+    "TED2020": 5209,
+    "QED": 1241,
+    "Tatoeba": 330,
+    "wikimedia": 26706,
+    "Tanzil": 60739,
+    "tldr-pages": 317,
+    "GNOME": 3365,
+    "KDE4": 10901
+  },
+  "checks": {
+    "empty_side": 0,
+    "flores_sentence_found": 0,
+    "religious_words": 30021
+  },
+  "team_dev_pairs": 2000,
+  "flores_dev_sentences": 997,
+  "options": {
+    "team_data": "/tmp/team_repo/data/clean",
+    "team_commit": "f88f26767863fb2a4b8454b3a388fa259aab456b",
+    "til_dir": "data/til",
+    "flores_dir": "data/flores",
+    "out": "data/d3",
+    "no_clean": false,
+    "keep_misaligned": false,
+    "drop_religious": false,
+    "vocab_size": 16000,
+    "limit": null
+  },
+  "sentencepiece": {
+    "model_prefix": "data/d3/spm",
+    "vocab_size": 16000,
+    "model_type": "unigram",
+    "character_coverage": 1.0,
+    "pad_id": 0,
+    "unk_id": 1,
+    "bos_id": 2,
+    "eos_id": 3,
+    "user_defined_symbols": [
+      "<2tr>",
+      "<2uz>"
+    ],
+    "input_sentence_size": 2000000,
+    "shuffle_input_sentence": true,
+    "num_threads": 4,
+    "normalization_rule_name": "identity"
+  },
+  "sha256": {
+    "train.uz": "85bb17e0be0ee39fda5e1228e7a670e7539e06d0acb48437793522357c7ea4d1",
+    "train.tr": "bb714f23f2374f5eead846b9e513617e0fda2ee8458c1f702f118d8732e26a7b",
+    "spm.model": "9071d057388f554608ca949c3b0b816326fe46df80806c9818b8ea8460d3ab1e"
+  },
+  "python": "3.13.16",
+  "sentencepiece_version": "0.2.2",
+  "seconds": 158.3
+}

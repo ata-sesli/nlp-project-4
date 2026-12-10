@@ -1,0 +1,98 @@
+{
+  "system": "D3",
+  "model": "LSTM encoder-decoder + Bahdanau attention (from scratch), one model for both directions with target tags",
+  "checkpoint": "runs/d3/best.pt",
+  "checkpoint_sha256": "58a790a11a3bebe2ea8212e476385988d4699f779f56685dd483660e4a0508a7",
+  "checkpoint_epoch": 15,
+  "spm": "data/d3/spm.model",
+  "spm_sha256": "9071d057388f554608ca949c3b0b816326fe46df80806c9818b8ea8460d3ab1e",
+  "decoding": {
+    "beam": 4,
+    "alpha": 1.0,
+    "do_sample": false,
+    "max_len_rule": "min(250, 2 * source subwords + 10)"
+  },
+  "alpha_tuning_on_dev": {
+    "0.0": {
+      "uz-tr": 35.19417067143392,
+      "tr-uz": 35.97319499030585,
+      "avg": 35.58368283086989
+    },
+    "0.6": {
+      "uz-tr": 35.51216903646552,
+      "tr-uz": 36.17409631865851,
+      "avg": 35.84313267756202
+    },
+    "1.0": {
+      "uz-tr": 36.041949788317396,
+      "tr-uz": 37.0288842239009,
+      "avg": 36.53541700610915
+    }
+  },
+  "dev": {
+    "uz-tr": {
+      "file": "outputs/dev/D3_uz-tr.txt",
+      "lines": 997,
+      "hit_length_limit": 4,
+      "empty": 0,
+      "sha256": "047a09949a3f53a9f4f8035647ee49d6594a8f294fa0c5ad950a263edc867fee",
+      "chrf": 35.0332763629377,
+      "bleu": 6.031794265237835
+    },
+    "tr-uz": {
+      "file": "outputs/dev/D3_tr-uz.txt",
+      "lines": 997,
+      "hit_length_limit": 3,
+      "empty": 0,
+      "sha256": "9918bfe00ee8bc280b5948ba291debccd7c4557e57db14fbed190e2e1d1c5e9c",
+      "chrf": 36.29979184895186,
+      "bleu": 5.622096758465123
+    }
+  },
+  "devtest": {
+    "uz-tr": {
+      "file": "outputs/D3_uz-tr.txt",
+      "lines": 1012,
+      "hit_length_limit": 4,
+      "empty": 0,
+      "sha256": "9fb86fcd01b1a3cb0e559d2e6169408d062f736a9d448a2019fe509033f44143"
+    },
+    "tr-uz": {
+      "file": "outputs/D3_tr-uz.txt",
+      "lines": 1012,
+      "hit_length_limit": 1,
+      "empty": 0,
+      "sha256": "eb0265d59ad8de7ffd3676083eeb087f0d661112cbb04728086de1efd6b615c3"
+    }
+  },
+  "date_utc": "2026-12-10T13:50:38Z",
+  "device": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "sacrebleu": "2.6.0",
+  "python": "3.13.16",
+  "train_args": {
+    "data": "data/d3",
+    "out": "runs/d3",
+    "epochs": 15,
+    "max_tokens": 8000,
+    "max_len": 200,
+    "lr": 0.001,
+    "min_lr": 3e-05,
+    "clip": 1.0,
+    "label_smoothing": 0.1,
+    "dropout": 0.3,
+    "emb": 512,
+    "enc_hidden": 512,
+    "dec_hidden": 1024,
+    "layers": 2,
+    "attn": 512,
+    "patience": 3,
+    "eval_sents": null,
+    "seed": 1,
+    "max_steps": null,
+    "time_limit_hours": 10.5,
+    "resume": false,
+    "cpu": false
+  },
+  "flores_revision": "flores200"
+}

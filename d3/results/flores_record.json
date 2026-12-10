@@ -1,0 +1,37 @@
+{
+  "dataset": "FLORES-200",
+  "url": "https://dl.fbaipublicfiles.com/nllb/flores200_dataset.tar.gz",
+  "tar_sha256": "b8b0b76783024b85797e5cc75064eb83fc5288b41e9654dabc7be6ae944011f6",
+  "revision": "flores200",
+  "languages": [
+    "uzn_Latn",
+    "tur_Latn",
+    "eng_Latn"
+  ],
+  "splits": {
+    "dev": {
+      "rows": 997,
+      "articles": 281,
+      "tsv_sha256": "7a8c1eed991abea690f5b82756d4b3016ec017f703ae8ddffb000a8cff9ee102"
+    },
+    "devtest": {
+      "rows": 1012,
+      "articles": 281,
+      "tsv_sha256": "4f47dfe24df7c5375906b707b17cfc1a480b21a36258abaff01f8662db2121ae"
+    }
+  },
+  "created_utc": "2026-12-10T12:29:41Z",
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "date_utc": "2026-12-10T12:29:41Z",
+    "openai": "2.54.0",
+    "sacrebleu": "2.6.0",
+    "torch": "2.11.0+cu130",
+    "sentencepiece": "0.2.2",
+    "transformers": "5.20.2",
+    "datasets": "4.8.5",
+    "numpy": "2.1.3"
+  },
+  "terms": "Not for training. Keep the text off public web pages."
+}
