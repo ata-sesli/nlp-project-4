@@ -19,3 +19,10 @@ data/flores/
 *.ckpt
 *.safetensors
 *.bin
+
+# Fine-tuning runs: best checkpoint, tokenizer and config (weights go to Hugging Face)
+finetune/runs/
+
+# Work folders of D3 runs (results go to d3/results/, weights to Hugging Face)
+data/d3/
+runs/

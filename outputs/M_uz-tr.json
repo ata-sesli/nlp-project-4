@@ -1,0 +1,27 @@
+{
+  "model": "/content/drive/MyDrive/nlp4_finetune/runs/M_both/best",
+  "direction": "uz-tr",
+  "src_lang": "uzn_Latn",
+  "tgt_lang": "tur_Latn",
+  "input": "data/flores/devtest.uzn_Latn",
+  "output": "outputs/M_uz-tr.txt",
+  "lines": 1012,
+  "decoding": {
+    "method": "beam search",
+    "num_beams": 4,
+    "do_sample": false,
+    "max_new_tokens": 256,
+    "forced_bos_token": "tur_Latn",
+    "batch_size": 32,
+    "bf16": false
+  },
+  "seed": 42,
+  "date": "2026-12-10T08:56:56+00:00",
+  "seconds": 84.6,
+  "hardware": "NVIDIA L4",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.0",
+    "python": "3.13.18"
+  }
+}
