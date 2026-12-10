@@ -1,0 +1,15 @@
+{
+  "system": "D1",
+  "direction": "tr-uz",
+  "split": "devtest",
+  "model": "facebook/nllb-200-distilled-600M",
+  "num_beams": 4,
+  "dtype": "float32",
+  "batch_size": 16,
+  "max_length": 256,
+  "gpu": "Tesla T4",
+  "torch": "2.15.0+cu132",
+  "transformers": "5.27.0",
+  "seconds": 174,
+  "sentences": 1012
+}
