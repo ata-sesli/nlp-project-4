@@ -94,8 +94,8 @@ to keep falling while FLORES-200 chrF peaks early; the runs show exactly that (s
 | M (both) | 217,336 | 6,792 | 20,376 | step 0 + every 1000, both directions | 47.9 min (stopped at 7,000) |
 
 Training ran at about 4 steps per second, 2.5 including the evaluations (about 1.2 minutes per FLORES-200 dev
-evaluation, 2.4 for M with both directions). A run without Tanzil was prepared in the notebook but not run: the team kept the
-religious data so that D2, M and D3 train on the same file.
+evaluation, 2.4 for M with both directions). All runs use the full training file, religious data included, so that
+D2, M and D3 are trained on the same data.
 
 ## Implementation notes (transformers 5.27)
 
