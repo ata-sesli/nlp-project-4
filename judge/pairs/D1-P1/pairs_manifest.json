@@ -1,0 +1,54 @@
+{
+  "created_utc": "2026-12-10T17:24:42Z",
+  "split": "devtest",
+  "items_sha256": "00939021ee384c0760427a13009c506a229d4b2532a814b957d9a0d5411527e9",
+  "flores_revision": "flores200",
+  "comparisons": [
+    "D1~P1"
+  ],
+  "directions": [
+    "uz-tr",
+    "tr-uz"
+  ],
+  "pairs_file": "pairs/D1-P1/pairs.jsonl",
+  "pairs_sha256": "039c382c86909229f49ab3c1e50eb80c7d55c66e3750f5308d77eabf2767c25b",
+  "sealed_keys": {
+    "D1~P1": {
+      "file": "sealed/ab_key_D1-vs-P1.json",
+      "sha256": "789259b62bc0491145efc07d8c6edd9f210f3ad84c1d8b2ead91d32ee86a85d6"
+    }
+  },
+  "outputs": {
+    "D1_uz-tr.txt": {
+      "sha256": "6c1705a4ee93fce8111739d0ec5ba4841a6c84b98d2bf601486e0f0d2677f49b",
+      "lines": 1012,
+      "empty_lines": 0
+    },
+    "P1_uz-tr.txt": {
+      "sha256": "752dbe4de44534cd2232241b2d910e831ac819a3d81844016df2cd99f6a317f6",
+      "lines": 1012,
+      "empty_lines": 0
+    },
+    "D1_tr-uz.txt": {
+      "sha256": "790524decbbc9c6b6c70b68e0c44783f0f16e10b7bb83c63e589fa0365a8ef68",
+      "lines": 1012,
+      "empty_lines": 0
+    },
+    "P1_tr-uz.txt": {
+      "sha256": "43d3592f38e2fb9b90ff0bf6ee84e5d9cc0aa89613071810a8e93f9194ebecfe",
+      "lines": 1012,
+      "empty_lines": 0
+    }
+  },
+  "counts": {
+    "D1~P1|tr-uz": {
+      "pairs": 200,
+      "identical": 3
+    },
+    "D1~P1|uz-tr": {
+      "pairs": 200,
+      "identical": 1
+    }
+  },
+  "rule": "Do not open the sealed key until every judgment is saved."
+}

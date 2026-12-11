@@ -31,7 +31,9 @@ on FLORES-200 dev: a swapped role, a corrupted reference, a hidden fact.
 
 - **Main judge:** Gemma 4 31B (`gemma-4-31b-it`, open weights) on every comparison, on a free Google AI Studio key.
 - **Second judge:** Gemini 3.5 Flash-Lite on the 100 human items per direction of D1 vs P1, so there are two
-  judges to compare with the humans and with each other.
+  judges to compare with the humans and with each other. It is shown the main judge's fact lists
+  (`FACTS_BY = "gemma-4-31b-it"`), so both judges see the same facts and only the verdicts differ; this also
+  keeps it inside its small free daily quota.
 - Default temperature. Identical translations count as a tie without a call.
 - Other judges for a council (different companies) use the same code: `PROVIDER = "cerebras"`, `"groq"` or
   `"mistral"` with that provider's key.
@@ -56,12 +58,19 @@ weekly GPU hours D3 needs). Internet **on**. Each step after `freeze` needs the 
 |---|---|---|
 | `freeze` | | Downloads FLORES-200, freezes the items. Commit `judge/frozen/items.json` at once |
 | `facts`, then `probes` | main judge | Fact lists for the 200 items; trust tests on FLORES-200 dev |
-| `probes`, then `facts` | second judge | `MODEL = "gemini-3.5-flash-lite"`, `ONLY_HUMAN = True` (small probe set) |
 | `pairs` | `COMPARISON = "D1:P1"` | Builds the A/B pairs, seals the key, makes the two review sheets |
-| `judge` | D1:P1, both judges | The three rounds |
-| `votes` | D1:P1 | The two filled sheets as a private dataset (same file names), added as input |
+| `judge` | D1:P1, main judge | The three rounds on all 200 items per direction |
+| `judge`, then `probes` | D1:P1, second judge | `MODEL = "gemini-3.5-flash-lite"`, `ONLY_HUMAN = True`, `FACTS_BY = "gemma-4-31b-it"`; can run at the same time as the main judge, from the same `pairs` output; small probe set |
+| `votes` | D1:P1 | Inputs: both judges' outputs and the two filled sheets as a private dataset (same file names); the outputs are merged |
 | `score` | D1:P1, both judges | Opens the key; refuses before the votes are in |
-| `pairs`, `judge`, `score` | D1:D2, then D2:D3 | Main judge only |
+| `pairs+judge` | `COMPARISON = "D1:D2,D2:D3"` | Pairs and main judge for several comparisons in one run |
+| `judge+probes` | second judge | Finishes its judging (after a daily-quota stop), then its small trust test |
+| `final` | | Asks unusable answers once more (the first answers stay in the logs), reads the votes for D1:P1, scores every judged comparison for every judge |
+
+Kaggle mounts only one version of a notebook as input. To bring in a run that ran beside the chain (e.g. the
+main judge on D1:P1 while the second judge ran), upload that run's `to_commit.zip` and `flores_text_locked.zip`
+as a private dataset (a prefix such as `A_` is fine): the notebook unpacks them (the locked one with
+`ZIP_PASSWORD`) and keeps the bigger copy of each file, since logs only grow.
 
 After each step, download `to_commit.zip` (its folders match this repository, under `judge/`) and
 `flores_text_locked.zip` (keep it private).

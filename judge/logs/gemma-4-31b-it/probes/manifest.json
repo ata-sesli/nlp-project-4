@@ -1,0 +1,57 @@
+{
+  "model": "gemma-4-31b-it",
+  "judge": {
+    "provider": "openai-compatible",
+    "preset": "gemini",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "model": "gemma-4-31b-it",
+    "temperature": "provider default",
+    "reasoning_effort": "provider default",
+    "max_tokens": "provider default",
+    "json_mode": "object",
+    "system_prompt": "system message"
+  },
+  "prompt_version": "74423394a54a",
+  "facts_mode": "given",
+  "facts_file": "facts/probes_gemma-4-31b-it.jsonl",
+  "facts_file_sha256": "00198dcb7cd264522d658453034549d035a9b9810bde8b933fe34edfd5753070",
+  "pairs_file": "probes/probes.jsonl",
+  "pairs_sha256": "afe66e295be2b9843459e2a3d859902ae4268379c4d8bb435ee0d6472758500d",
+  "rounds": [
+    1,
+    2,
+    3
+  ],
+  "filters": {
+    "directions": null,
+    "comparisons": null,
+    "only_human": false,
+    "limit": null
+  },
+  "started_utc": "2026-12-10T15:59:59Z",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "date_utc": "2026-12-10T15:59:59Z",
+    "openai": "2.54.0",
+    "torch": "2.11.0+cpu",
+    "sentencepiece": "0.2.2",
+    "transformers": "5.20.2",
+    "datasets": "4.8.5",
+    "numpy": "2.1.3"
+  },
+  "finished_utc": "2026-12-10T17:14:30Z",
+  "status": "incomplete",
+  "answers_per_round": {
+    "1": 159,
+    "2": 159,
+    "3": 159
+  },
+  "errors_per_round": {
+    "1": 5,
+    "2": 3,
+    "3": 3
+  },
+  "missing_answers": 6,
+  "stop_reason": null
+}

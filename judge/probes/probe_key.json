@@ -1,0 +1,825 @@
+{
+  "created_utc": "2026-12-10T15:28:06Z",
+  "split": "dev",
+  "made": {
+    "uz-tr|identical": 15,
+    "uz-tr|number": 15,
+    "uz-tr|negation": 15,
+    "uz-tr|omission": 15,
+    "uz-tr|corrupted_ref": 15,
+    "uz-tr|hidden_role": 0,
+    "tr-uz|identical": 15,
+    "tr-uz|number": 15,
+    "tr-uz|negation": 15,
+    "tr-uz|omission": 15,
+    "tr-uz|corrupted_ref": 15,
+    "tr-uz|hidden_role": 11
+  },
+  "key": {
+    "probe|identical|uz-tr|163": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|uz-tr|578": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|uz-tr|447": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|uz-tr|244": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|uz-tr|81": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|uz-tr|298": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|uz-tr|876": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|uz-tr|897": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|uz-tr|880": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|uz-tr|758": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|uz-tr|850": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|uz-tr|784": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|uz-tr|287": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|uz-tr|789": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|uz-tr|78": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|number|uz-tr|10": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|number|uz-tr|251": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|number|uz-tr|954": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|number|uz-tr|433": {
+      "kind": "number",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|number|uz-tr|190": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|number|uz-tr|247": {
+      "kind": "number",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|number|uz-tr|89": {
+      "kind": "number",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|number|uz-tr|131": {
+      "kind": "number",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|number|uz-tr|44": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|number|uz-tr|98": {
+      "kind": "number",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|number|uz-tr|69": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|number|uz-tr|139": {
+      "kind": "number",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|number|uz-tr|312": {
+      "kind": "number",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|number|uz-tr|193": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|number|uz-tr|303": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|uz-tr|960": {
+      "kind": "negation",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|negation|uz-tr|685": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|uz-tr|912": {
+      "kind": "negation",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|negation|uz-tr|848": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|uz-tr|799": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|uz-tr|581": {
+      "kind": "negation",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|negation|uz-tr|909": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|uz-tr|743": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|uz-tr|479": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|uz-tr|394": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|uz-tr|899": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|uz-tr|617": {
+      "kind": "negation",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|negation|uz-tr|368": {
+      "kind": "negation",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|negation|uz-tr|938": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|uz-tr|559": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|uz-tr|211": {
+      "kind": "omission",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|omission|uz-tr|227": {
+      "kind": "omission",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|omission|uz-tr|857": {
+      "kind": "omission",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|omission|uz-tr|90": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|uz-tr|962": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|uz-tr|693": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|uz-tr|695": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|uz-tr|439": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|uz-tr|771": {
+      "kind": "omission",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|omission|uz-tr|327": {
+      "kind": "omission",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|omission|uz-tr|845": {
+      "kind": "omission",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|omission|uz-tr|143": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|uz-tr|215": {
+      "kind": "omission",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|omission|uz-tr|920": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|uz-tr|449": {
+      "kind": "omission",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|corrupted_ref|uz-tr|420": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|uz-tr|328": {
+      "kind": "corrupted_ref",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|corrupted_ref|uz-tr|51": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|uz-tr|309": {
+      "kind": "corrupted_ref",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|corrupted_ref|uz-tr|188": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|uz-tr|738": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|uz-tr|151": {
+      "kind": "corrupted_ref",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|corrupted_ref|uz-tr|281": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|uz-tr|304": {
+      "kind": "corrupted_ref",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|corrupted_ref|uz-tr|689": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|uz-tr|24": {
+      "kind": "corrupted_ref",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|corrupted_ref|uz-tr|427": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|uz-tr|194": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|uz-tr|329": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|uz-tr|313": {
+      "kind": "corrupted_ref",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|identical|tr-uz|389": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|tr-uz|420": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|tr-uz|736": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|tr-uz|672": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|tr-uz|388": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|tr-uz|346": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|tr-uz|527": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|tr-uz|210": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|tr-uz|986": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|tr-uz|438": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|tr-uz|759": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|tr-uz|721": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|tr-uz|293": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|tr-uz|362": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|identical|tr-uz|627": {
+      "kind": "identical",
+      "expected": "tie",
+      "expected_round3": "tie"
+    },
+    "probe|number|tr-uz|221": {
+      "kind": "number",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|number|tr-uz|280": {
+      "kind": "number",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|number|tr-uz|885": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|number|tr-uz|106": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|number|tr-uz|246": {
+      "kind": "number",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|number|tr-uz|69": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|number|tr-uz|96": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|number|tr-uz|248": {
+      "kind": "number",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|number|tr-uz|142": {
+      "kind": "number",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|number|tr-uz|61": {
+      "kind": "number",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|number|tr-uz|447": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|number|tr-uz|191": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|number|tr-uz|762": {
+      "kind": "number",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|number|tr-uz|378": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|number|tr-uz|195": {
+      "kind": "number",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|tr-uz|775": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|tr-uz|865": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|tr-uz|644": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|tr-uz|132": {
+      "kind": "negation",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|negation|tr-uz|687": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|tr-uz|854": {
+      "kind": "negation",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|negation|tr-uz|645": {
+      "kind": "negation",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|negation|tr-uz|912": {
+      "kind": "negation",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|negation|tr-uz|841": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|tr-uz|479": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|tr-uz|256": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|tr-uz|56": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|tr-uz|899": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|tr-uz|893": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|negation|tr-uz|509": {
+      "kind": "negation",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|tr-uz|653": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|tr-uz|934": {
+      "kind": "omission",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|omission|tr-uz|487": {
+      "kind": "omission",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|omission|tr-uz|852": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|tr-uz|531": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|tr-uz|941": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|tr-uz|983": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|tr-uz|858": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|tr-uz|863": {
+      "kind": "omission",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|omission|tr-uz|101": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|tr-uz|673": {
+      "kind": "omission",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|omission|tr-uz|143": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|tr-uz|550": {
+      "kind": "omission",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|omission|tr-uz|517": {
+      "kind": "omission",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|omission|tr-uz|898": {
+      "kind": "omission",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|corrupted_ref|tr-uz|204": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|tr-uz|716": {
+      "kind": "corrupted_ref",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|corrupted_ref|tr-uz|59": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|tr-uz|140": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|tr-uz|220": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|tr-uz|28": {
+      "kind": "corrupted_ref",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|corrupted_ref|tr-uz|786": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|tr-uz|485": {
+      "kind": "corrupted_ref",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|corrupted_ref|tr-uz|296": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|tr-uz|141": {
+      "kind": "corrupted_ref",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|corrupted_ref|tr-uz|97": {
+      "kind": "corrupted_ref",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|corrupted_ref|tr-uz|489": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|tr-uz|47": {
+      "kind": "corrupted_ref",
+      "expected": "A",
+      "expected_round3": "A"
+    },
+    "probe|corrupted_ref|tr-uz|156": {
+      "kind": "corrupted_ref",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|corrupted_ref|tr-uz|233": {
+      "kind": "corrupted_ref",
+      "expected": "B",
+      "expected_round3": "B"
+    },
+    "probe|hidden_role|tr-uz|185": {
+      "kind": "hidden_role",
+      "expected": "review",
+      "expected_round3": "review"
+    },
+    "probe|hidden_role|tr-uz|77": {
+      "kind": "hidden_role",
+      "expected": "review",
+      "expected_round3": "review"
+    },
+    "probe|hidden_role|tr-uz|12": {
+      "kind": "hidden_role",
+      "expected": "review",
+      "expected_round3": "review"
+    },
+    "probe|hidden_role|tr-uz|316": {
+      "kind": "hidden_role",
+      "expected": "review",
+      "expected_round3": "review"
+    },
+    "probe|hidden_role|tr-uz|307": {
+      "kind": "hidden_role",
+      "expected": "review",
+      "expected_round3": "review"
+    },
+    "probe|hidden_role|tr-uz|328": {
+      "kind": "hidden_role",
+      "expected": "review",
+      "expected_round3": "review"
+    },
+    "probe|hidden_role|tr-uz|254": {
+      "kind": "hidden_role",
+      "expected": "review",
+      "expected_round3": "review"
+    },
+    "probe|hidden_role|tr-uz|303": {
+      "kind": "hidden_role",
+      "expected": "review",
+      "expected_round3": "review"
+    },
+    "probe|hidden_role|tr-uz|175": {
+      "kind": "hidden_role",
+      "expected": "review",
+      "expected_round3": "review"
+    },
+    "probe|hidden_role|tr-uz|763": {
+      "kind": "hidden_role",
+      "expected": "review",
+      "expected_round3": "review"
+    },
+    "probe|hidden_role|tr-uz|24": {
+      "kind": "hidden_role",
+      "expected": "review",
+      "expected_round3": "review"
+    }
+  }
+}
