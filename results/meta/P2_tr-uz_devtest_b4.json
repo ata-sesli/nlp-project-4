@@ -1,0 +1,27 @@
+{
+  "system": "P2",
+  "direction": "tr-uz",
+  "split": "devtest",
+  "model": [
+    "Helsinki-NLP/opus-mt-tr-en",
+    "Helsinki-NLP/opus-mt-en-trk"
+  ],
+  "model_revision": [
+    "19c65427cc2af5f191337d4899e0348c4af25902",
+    "f9d8f6cd9d95d2f8ce34943c1f6cfe610d3bbf92"
+  ],
+  "num_beams": 4,
+  "do_sample": false,
+  "dtype": "float32",
+  "batch_size": 16,
+  "max_length": 256,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.27.0",
+  "seconds": 69,
+  "sentences": 1012,
+  "date_utc": "2026-12-11T22:03:11Z",
+  "input_prefix": {
+    "Helsinki-NLP/opus-mt-en-trk": ">>uzb_Latn<< "
+  }
+}
