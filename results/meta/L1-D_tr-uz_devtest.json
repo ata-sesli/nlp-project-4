@@ -1,0 +1,40 @@
+{
+  "system": "L1-D",
+  "direction": "tr-uz",
+  "split": "devtest",
+  "model": "qwen-3.8-27b",
+  "models_served": [
+    "qwen-3.8-27b"
+  ],
+  "base_url": "https://api.cerebras.ai/v1",
+  "route": "direct",
+  "system_prompt": "You are a professional translator. Translate the user's text from {src} into {tgt}. Reply with the translation only, on one line, with no quotes, notes or explanations.",
+  "language_names": {
+    "uz": "Uzbek (Latin script)",
+    "tr": "Turkish",
+    "en": "English"
+  },
+  "user_message": "the source sentence alone",
+  "temperature": 0,
+  "reasoning_effort": "none",
+  "max_tokens": 512,
+  "workers": 8,
+  "rpm": 250.0,
+  "max_retries": 5,
+  "openai": "3.66.0",
+  "date_utc": "2026-12-11T20:11:51Z",
+  "sentences": 1012,
+  "limit": null,
+  "answers": 1012,
+  "empty_answers_reasked": 0,
+  "truncated_at_max_tokens": 0,
+  "empty_lines": 0,
+  "empty_english_lines": null,
+  "copies_of_source": 0,
+  "calls_this_run": 1012,
+  "retries_this_run": 0,
+  "answers_reused_from_cache": 0,
+  "prompt_tokens_this_run": 94126,
+  "completion_tokens_this_run": 57206,
+  "seconds_this_run": 248
+}
