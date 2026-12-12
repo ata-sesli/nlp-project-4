@@ -3,7 +3,7 @@
 - Student ID: 2309011032
 - GitHub: [elifsudayi](https://github.com/elifsudayi)
 
-My parts of Project 4 (Uzbek → Turkish machine translation): the two NLLB-200 baselines, P1 (English pivot) and
+My parts of Project 4 (Uzbek ↔ Turkish machine translation): the two NLLB-200 baselines, P1 (English pivot) and
 D1 (direct), in both directions, and the shared scoring: BLEU and chrF for every system, the language check, the
 significance tests, the results tables, the error analysis and the contrast tests for my two systems.
 
@@ -28,15 +28,16 @@ Google Colab, 9–12 December 2026, Tesla T4, float32, transformers 5.27.0, beam
 | P1 uz-tr | 270 s |
 | P1 tr-uz | 289 s |
 
-Beam size was chosen on FLORES-200 dev (uz→tr, beams 1, 4 and 5, mean chrF of P1 and D1), not on devtest; see
-`results/dev_tuning.md`. The same value is used for tr→uz and for the contrast tests.
+Beam size 4 is the project's required setting rather than chosen from FLORES-200 dev tuning (on dev uz→tr,
+beams 1, 4 and 5 were checked by mean chrF of P1 and D1, where beam 5 scored slightly higher at 48.50 vs. 48.44;
+see `results/dev_tuning.md`). The same value is used for tr→uz and for the contrast tests.
 
 ## 3. Outputs
 
 - FLORES-200 devtest: `outputs/P1_uz-tr.txt`, `outputs/P1_tr-uz.txt`, `outputs/D1_uz-tr.txt`,
   `outputs/D1_tr-uz.txt`, and the English steps `outputs/P1_uz-tr.en.txt`, `outputs/P1_tr-uz.en.txt`.
 - Contrast tests: `contrast/outputs/P1.txt`, `contrast/outputs/P1.en.txt`, `contrast/outputs/D1.txt`.
-- Run records: `results/meta/*_devtest_b4.json`, `results/meta/*_contrast_b4.json`.
+- Run records: `results/meta/*_devtest_b4.json`, `contrast/outputs/D1.json`, `contrast/outputs/P1.json`.
 
 ## 4. Scoring and analysis (`evaluation/`, `results/`)
 
@@ -81,7 +82,8 @@ FLORES-200 devtest, beams 4, run once per system (sacreBLEU 2.6.0; all systems a
 ## 7. Open points
 
 - M2M-D, M2M-P and P2 score almost zero (BLEU below 1 in uz → tr, many lines flagged as another language, contrast
-  0 of 20 and 1 of 20); the cause is that the M2M100-418M model does not understand Uzbek.
+  0 of 20 and 1 of 20): for M2M-D and M2M-P, the cause is that M2M100-418M does not understand Uzbek; for P2,
+  `opus-mt-trk-en` in the first step produces unrelated English for Uzbek inputs.
 - FLORES-200 is the benchmark NLLB was developed on, and the LLM translator may have seen its text; both could favor
   these systems. The significance tests only cover the choice of test sentences, not the randomness of training.
 - Slides for P1 and D1: made and handed to Ata for the final deck.
