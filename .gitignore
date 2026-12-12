@@ -26,3 +26,15 @@ finetune/runs/
 # Work folders of D3 runs (results go to d3/results/, weights to Hugging Face)
 data/d3/
 runs/
+
+# LLM judge work files (judge/): they hold FLORES text or the sealed A/B keys and go in
+# flores_text_locked.zip. The scripts write them under the folder they run from (the repo root or
+# judge/). Manifests, summaries, probe keys and frozen items are committed.
+pairs.jsonl
+probes.jsonl
+round*.jsonl
+facts/
+sealed/
+human/
+review_queue.tsv
+disagreements_*.md
