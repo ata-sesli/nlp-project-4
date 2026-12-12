@@ -1,5 +1,7 @@
 {
-  "model": "/content/drive/MyDrive/nlp4_finetune/runs/M_both/best",
+  "model": "akifkulll/nllb-600m-uz-tr-bidirectional",
+  "model_revision": "e17fad50732b75de27f315726c8e85cdff742793",
+  "checkpoint": "M_both/best (best FLORES-200 dev checkpoint, the weights uploaded at this revision)",
   "direction": "uz-tr",
   "src_lang": "uzn_Latn",
   "tgt_lang": "tur_Latn",

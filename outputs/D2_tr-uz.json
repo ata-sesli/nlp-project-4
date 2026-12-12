@@ -1,5 +1,7 @@
 {
-  "model": "/content/drive/MyDrive/nlp4_finetune/runs/D2_tr-uz/best",
+  "model": "akifkulll/nllb-600m-tr-uz-opus",
+  "model_revision": "cce2b4f791faa690252ad81f3fc97b91868a9038",
+  "checkpoint": "D2_tr-uz/best (best FLORES-200 dev checkpoint, the weights uploaded at this revision)",
   "direction": "tr-uz",
   "src_lang": "tur_Latn",
   "tgt_lang": "uzn_Latn",
