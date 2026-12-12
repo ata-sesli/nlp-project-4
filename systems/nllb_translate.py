@@ -15,8 +15,12 @@ Usage (from the repository root):
     # final run on devtest, once per system and direction
     python systems/nllb_translate.py --system D1 --direction uz-tr --split devtest --num-beams 4
 
+    # contrast tests (40 Uzbek sentences, uz-tr only), same settings as devtest
+    python systems/nllb_translate.py --system D1 --direction uz-tr --split contrast --num-beams 4
+
 Files written:
     devtest -> outputs/<S>_<direction>.txt  (+ outputs/<S>_<direction>.en.txt for P1)
+    contrast -> contrast/outputs/<S>.txt  (+ contrast/outputs/<S>.en.txt for P1)
     dev     -> results/dev/<S>_<direction>_b<beams>.txt  (+ .en.txt for P1)
     both    -> results/meta/<S>_<direction>_<split>_b<beams>.json  (model, settings, GPU)
 """
@@ -74,7 +78,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--system", choices=["P1", "D1"], required=True)
     p.add_argument("--direction", choices=["uz-tr", "tr-uz"], required=True)
-    p.add_argument("--split", choices=["dev", "devtest"], required=True)
+    p.add_argument("--split", choices=["dev", "devtest", "contrast"], required=True)
     p.add_argument("--num-beams", type=int, default=4)
     p.add_argument("--batch-size", type=int, default=16)
     p.add_argument("--model", default=DEFAULT_MODEL)
@@ -90,17 +94,24 @@ def main() -> None:
     src, tgt, eng = LANG[src_short], LANG[tgt_short], LANG["en"]
     name = f"{args.system}_{args.direction}"
 
+    if args.split == "contrast" and args.direction != "uz-tr":
+        sys.exit("The contrast tests are Uzbek -> Turkish only (use --direction uz-tr).")
     if args.split == "devtest":
         out_path = ROOT / "outputs" / f"{name}.txt"
-        if out_path.exists() and not args.force:
-            sys.exit(f"{out_path} exists. devtest runs once per system; use --force only for a real rerun.")
+    elif args.split == "contrast":
+        out_path = ROOT / "contrast" / "outputs" / f"{args.system}.txt"
     else:
         out_path = ROOT / "results" / "dev" / f"{name}_b{args.num_beams}.txt"
+    if args.split != "dev" and out_path.exists() and not args.force:
+        sys.exit(f"{out_path} exists. {args.split} runs once per system; use --force only for a real rerun.")
     en_path = out_path.with_suffix(".en.txt")
 
-    src_path = ROOT / "data" / "flores" / f"{args.split}.{src}"
+    if args.split == "contrast":
+        src_path = ROOT / "contrast" / f"source.{src}"
+    else:
+        src_path = ROOT / "data" / "flores" / f"{args.split}.{src}"
     if not src_path.exists():
-        sys.exit(f"{src_path} not found. Run: python data/get_raw.py")
+        sys.exit(f"{src_path} not found. Run: python data/get_raw.py (contrast: python contrast/contrast.py source)")
     sources = src_path.read_text(encoding="utf-8").split("\n")
     if sources and sources[-1] == "":
         sources.pop()
