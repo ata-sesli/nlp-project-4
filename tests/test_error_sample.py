@@ -26,7 +26,7 @@ def test_labels():
 
 
 def test_public_error_analysis_excludes_flores_columns():
-    path = Path("results/error_analysis.tsv")
+    path = Path(__file__).resolve().parents[1] / "results" / "error_analysis.tsv"
     assert path.exists(), "results/error_analysis.tsv should exist after summarize"
     with open(path, encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f, delimiter="\t")

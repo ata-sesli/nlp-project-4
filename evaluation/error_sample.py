@@ -2,6 +2,14 @@
 
     python evaluation/error_sample.py sample      # writes runs/error_analysis/error_analysis_full.tsv (uz -> tr)
     python evaluation/error_sample.py summarize   # checks labels in full table, writes summary & public TSV
+
+Labeling: fill the error_P1 and error_D1 columns by hand in the full table
+(runs/error_analysis/error_analysis_full.tsv). Leave a cell empty when the translation is correct, otherwise
+write one or more of these labels, separated by ';':
+
+    negation  gender  siz/sen  suffix  omission  hallucination  wrong_language  proper_noun  other
+
+Write what you observed in the notes column.
 """
 
 import argparse

@@ -22,7 +22,9 @@ Files written:
     devtest -> outputs/<S>_<direction>.txt  (+ outputs/<S>_<direction>.en.txt for P1)
     contrast -> contrast/outputs/<S>.txt  (+ contrast/outputs/<S>.en.txt for P1)
     dev     -> results/dev/<S>_<direction>_b<beams>.txt  (+ .en.txt for P1)
-    both    -> results/meta/<S>_<direction>_<split>_b<beams>.json  (model, settings, GPU)
+    run record (model, settings, GPU):
+        contrast     -> contrast/outputs/<S>.json
+        dev, devtest -> results/meta/<S>_<direction>_<split>_b<beams>.json
 """
 
 import argparse
@@ -147,7 +149,10 @@ def main() -> None:
         "torch": torch.__version__, "transformers": transformers.__version__,
         "seconds": round(seconds), "sentences": len(sources),
     }
-    meta_path = ROOT / "results" / "meta" / f"{name}_{args.split}_b{args.num_beams}.json"
+    if args.split == "contrast":
+        meta_path = out_path.with_suffix(".json")  # next to the output, like the other systems
+    else:
+        meta_path = ROOT / "results" / "meta" / f"{name}_{args.split}_b{args.num_beams}.json"
     meta_path.parent.mkdir(parents=True, exist_ok=True)
     meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
 
