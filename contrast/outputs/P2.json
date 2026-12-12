@@ -1,0 +1,25 @@
+{
+  "system": "P2",
+  "direction": "uz-tr",
+  "split": "contrast",
+  "model": [
+    "Helsinki-NLP/opus-mt-trk-en",
+    "Helsinki-NLP/opus-mt-tc-big-en-tr"
+  ],
+  "model_revision": [
+    "be5007c9e9ab775de82c5d7409ae7d2b330190cc",
+    "e539fc16a8a1a0ea5950eb339b595bfcce990e90"
+  ],
+  "num_beams": 4,
+  "do_sample": false,
+  "dtype": "float32",
+  "batch_size": 16,
+  "max_length": 256,
+  "gpu": "cpu",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.0",
+  "seconds": 21,
+  "sentences": 40,
+  "date_utc": "2026-12-12T11:32:22Z",
+  "input_prefix": {}
+}
