@@ -205,7 +205,7 @@ So the problem is the models' Uzbek. The examples below use the contrast-test se
 
 - tr→uz is better (chrF 27.81) and in the right language: 1,006 of 1,012 lines are Uzbek. There the two English-side models (`opus-mt-tr-en`, `opus-mt-en-trk`) are stronger, but the quality is still far below NLLB.
 - The settings were fixed before devtest, so no repetition penalty or other change was added afterwards.
-- In M2M100, translating through English beats direct translation by chrF in both directions (about 1 chrF; p = 0.001 in `results/significance.md`), as it does for NLLB in uz→tr. For NLLB in tr→uz the two routes are not significantly different by chrF, and the judges prefer direct. Both M2M100 routes are far below NLLB.
+- In M2M100, translating through English beats direct translation by chrF in both directions (about 1 chrF; p = 0.001 in `results/significance.md`), as it does for NLLB in uz→tr. For NLLB in tr→uz the two routes are not significantly different by chrF. Gemma significantly prefers direct (net preference 0.150 [0.030, 0.266]); Flash-Lite (0.130 [−0.030, 0.284]) and gpt-oss (0.050 [−0.098, 0.202]) lean the same way, but not significantly. Both M2M100 routes are far below NLLB.
 
 ## 7. Tests
 
