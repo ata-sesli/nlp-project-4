@@ -35,8 +35,10 @@ on FLORES-200 dev: a swapped role, a corrupted reference, a hidden fact.
   (`FACTS_BY = "gemma-4-31b-it"`), so both judges see the same facts and only the verdicts differ; this also
   keeps it inside its small free daily quota.
 - Default temperature. Identical translations count as a tie without a call.
-- Other judges for a council (different companies) use the same code: `PROVIDER = "cerebras"`, `"groq"` or
-  `"mistral"` with that provider's key.
+- **Third judge (council, Akif):** `gpt-oss-120b` (OpenAI open weights) on the free Cerebras API, on the same
+  100 human items per direction, with the same prompt version, pairs file and Gemma fact lists (checked by hash).
+  Mistral was planned too, but its free plan has no API access. Other judges use the same code:
+  `PROVIDER = "cerebras"`, `"groq"` or `"mistral"` with that provider's key.
 
 ## Rules we keep
 
@@ -75,6 +77,77 @@ as a private dataset (a prefix such as `A_` is fine): the notebook unpacks them 
 After each step, download `to_commit.zip` (its folders match this repository, under `judge/`) and
 `flores_text_locked.zip` (keep it private).
 
+## Results (final run, 12 December 2026)
+
+Systems in the comparisons: **D1** = NLLB-200 600M direct, **P1** = the same model through English (pivot),
+**D2** = NLLB-200 600M fine-tuned on our OPUS data (one model per direction), **D3** = the LSTM trained from
+scratch. The files: `results/<judge>/<comparison>/summary.md`, `results/agreement/D1-P1/agreement.md`. Every
+pair was judged in 3 rounds; "review" means the rounds disagreed or the judge was unsure. 95% intervals are a
+bootstrap over articles.
+
+### Which system wins (main judge, Gemma 4 31B, 200 items per direction)
+
+| Comparison | Direction | 1st wins | 2nd wins | Ties | Review | Net preference for the 1st [95% CI] |
+|---|---|---:|---:|---:|---:|---|
+| D1 vs P1 | uz → tr | 76 | 79 | 6 | 39 | −0.015 [−0.140, 0.117] |
+| D1 vs P1 | tr → uz | 98 | 68 | 4 | 30 | **+0.150 [0.030, 0.266]** |
+| D1 vs D2 | uz → tr | 56 | 93 | 14 | 37 | **−0.185 [−0.302, −0.066]** |
+| D1 vs D2 | tr → uz | 52 | 108 | 8 | 32 | **−0.280 [−0.395, −0.166]** |
+| D2 vs D3 | uz → tr | 193 | 1 | 0 | 6 | **+0.960 [0.927, 0.985]** |
+| D2 vs D3 | tr → uz | 194 | 2 | 0 | 4 | **+0.960 [0.916, 0.990]** |
+
+- **Direct vs pivot depends on the direction.** Uzbek → Turkish: no difference. Turkish → Uzbek: the direct
+  route wins, and the interval stays above 0. The other two judges lean the same way on the 100 human items
+  (D1 vs P1, tr → uz: Flash-Lite 39 vs 26, gpt-oss 29 vs 24), but their intervals include 0.
+- Fine-tuning on our data (D2) beats the untouched model (D1) in both directions.
+- D3 loses almost every pair to D2: a 42M-parameter LSTM trained on 109K pairs is far behind a pretrained
+  600M model.
+- "Kept every critical fact" (the judge's round-3 notes): 18–35% of D1 and P1 translations and 30–49% of D2
+  translations keep all critical facts, so every system still loses names, numbers or roles often. D3: under 2%.
+
+### Human votes (D1 vs P1, Uzbek → Turkish)
+
+Two Turkish native speakers voted alone, before seeing any judge verdict, with the Turkish reference and the
+English original shown: Enes (100 items) and Akif (99 items; the sheet slot is named `Serhat`, from the plan
+made before Serhat left the team; Akif's vote on item 5 was removed because he used a translator there).
+Turkish → Uzbek has no human votes: nobody on the team reads Uzbek, and we found no Uzbek speaker in time.
+
+| Voter | D1 (direct) | P1 (pivot) | Tie | Review |
+|---|---:|---:|---:|---:|
+| Enes | 28 | 42 | 30 | 0 |
+| Akif | 37 | 43 | 18 | 1 |
+
+Both voters lean slightly toward the pivot in this direction; the judges see no difference.
+
+### Agreement (Cohen's kappa, 4 labels A / B / tie / review, Uzbek → Turkish)
+
+| Raters | Items | Agreement | Kappa [95% CI] |
+|---|---:|---:|---|
+| Enes vs Akif | 99 | 0.57 | 0.342 [0.204, 0.480] |
+| Enes vs Gemma / Flash-Lite / gpt-oss / majority | 100 | 0.41–0.53 | 0.252–0.339 |
+| Akif vs Gemma / Flash-Lite / gpt-oss / majority | 99 | 0.42–0.54 | 0.239–0.325 |
+| Judge vs judge (Gemma, Flash-Lite, gpt-oss: 3 pairs) | 100 | 0.54–0.56 | 0.341–0.383 |
+
+- Kappa 0.34 between the two humans is "fair". Most disagreements are about ties: on the 99 shared items Enes
+  voted tie 29 times, Akif 18, and on 20 of Enes's ties Akif picked a winner. When both picked a winner, they chose the same system
+  48 times out of 60 (80%).
+- The judges agree with each other strongly when both pick a winner (kappa on decided items 0.77–0.92 for
+  uz → tr, 0.70–0.87 for tr → uz), but they often disagree on *whether* to decide: Flash-Lite and gpt-oss send
+  30–39% of pairs to review, Gemma 15–20%. This is the "review" column doing its job, not random verdicts.
+- Humans vs judges: when a judge decides an item, it agrees with the human 64–75% of the time; Gemma decides
+  the most items (coverage 0.84).
+
+### Trust tests (FLORES-200 dev probes; final = the 3 rounds combined)
+
+| Judge | Direction | Probes | Correct | Notes |
+|---|---|---:|---:|---|
+| Gemma 4 31B | uz → tr | 74 | 0.97 | number, negation, corrupted reference 1.00 |
+| Gemma 4 31B | tr → uz | 85 | 0.89 | hidden role 0.20 (see limits) |
+| Flash-Lite | uz → tr | 25 | 0.88 | negation 0.40 (3 of 5 ended as review) |
+| Flash-Lite | tr → uz | 30 | 0.83 | hidden role 0.00 |
+
+The judges catch a changed number, a removed negation, a cut ending and a wrong reference almost every time.
+
 ## Limits to state in the report
 
 - Nobody on the team speaks Uzbek. The reviewers are Turkish speakers who vote with the professional FLORES-200
@@ -82,3 +155,11 @@ After each step, download `to_commit.zip` (its folders match this repository, un
 - On the free tier, Google may use what we send to improve its products
   ([Gemini API terms](https://ai.google.dev/gemini-api/terms)). A paid key avoids this; the team has no budget.
 - FLORES-200 sentences were translated from English, which may favour the pivot route.
+- Turkish → Uzbek has only judge verdicts (three judges and the trust tests), no human votes.
+- Two of the three judges are from Google (Gemma, Flash-Lite); gpt-oss-120b is from another company. The
+  professor warns that judges which agree too much are of little use; ours agree on 54–60% of all items.
+- Hidden-role probes: the expected answer is "review" (both translations lose the same role), but our rubric
+  says "equally bad = tie", so the judges answer tie. The probe and the rubric conflict; we report it as is.
+- After the final retry, 14 Gemma pairs on D1 vs P1 (3 on D1 vs D2, 4 on D2 vs D3) still had an unusable answer
+  and count as review (`failed_answers` in each `summary.json`).
+- The results tables name the second voter `Serhat` (the sheet slot); the votes are Akif's.

@@ -32,6 +32,20 @@ The test outputs are `outputs/D3_uz-tr.txt` and `outputs/D3_tr-uz.txt` (format i
 - **Decoding:** beam 4 and no sampling, the same as the NLLB baselines. The length penalty (0.0, 0.6 or 1.0) is
   chosen on FLORES-200 dev. FLORES-200 is never trained on.
 
+## Results
+
+Kaggle T4, 10 December 2026: 15 epochs in 76 minutes, best epoch 15, length penalty 1.0 (chosen on dev).
+FLORES-200 devtest, beam 4, scored with the team's `evaluation/score.py`:
+
+| Direction | devtest BLEU | devtest chrF |
+|---|---:|---:|
+| uz → tr | 5.55 | 35.07 |
+| tr → uz | 5.47 | 36.45 |
+
+The pretrained NLLB systems reach chrF 47.9–50.3 on the same sentences. The LLM judge prefers D2 over D3 in 193
+(uz → tr) and 194 (tr → uz) of 200 pairs, and D3 keeps 2 of the 20 contrast pairs: with 42M parameters and 109K
+training pairs it often gets the basic meaning wrong. Run logs and the run record are in `results/`.
+
 ## Run it on Kaggle (about 6–9 hours)
 
 1. Kaggle dataset **p4-enes-code**: a zip of this repository's `d3/`, `judge/`, `notebooks/` and `tests/`.

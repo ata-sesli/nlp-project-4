@@ -97,6 +97,7 @@ or `pandas.read_csv(path, sep="\t", quoting=3, keep_default_na=False)`.
 | `data/raw/` | Downloads (not in git) |
 | `data/flores/` | FLORES-200 dev/devtest for `uzn_Latn`, `tur_Latn`, `eng_Latn`, one sentence per line (not in git) |
 | `outputs/` | System outputs, one file per system and direction; the format is in [outputs/README.md](outputs/README.md) |
+| `systems/` | Translation scripts: `nllb_translate.py` (D1, P1), `m2m_translate.py` (M2M-D, M2M-P), `opus_translate.py` (P2), `llm_translate.py` (L1-D, L1-P: Qwen 3.8 27B through the Cerebras API, temperature 0; the FLORES-200 devtest sentences were sent to Cerebras); the pivot systems save their English step next to the output |
 | `tests/` | pytest tests for the normalization, cleaning, contrast tests, fine-tuning helpers, D3 and the judge (fake data: no download, no API key, no GPU) |
 | `finetune/` | Fine-tuning NLLB-200 for systems D2 and M: training, translation, Hugging Face upload, Colab notebook, training logs; see [finetune/README.md](finetune/README.md) |
 | `d3/` | D3: LSTM encoder-decoder with Bahdanau attention, trained from scratch on `data/clean/train.tsv`, one model for both directions; code, model card and run logs in `d3/results/` (see [d3/README.md](d3/README.md)) |
