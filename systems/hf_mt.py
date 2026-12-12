@@ -51,15 +51,32 @@ def write_lines(path: Path, lines: list[str]) -> None:
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def output_name(system: str, direction: str, split: str) -> str:
+    """File name stem: <system>_<direction> for FLORES, <system> for the contrast tests (uz-tr only)."""
+    if split == "contrast":
+        if direction != "uz-tr":
+            sys.exit("the contrast tests are Uzbek -> Turkish only: use --direction uz-tr")
+        return system
+    return f"{system}_{direction}"
+
+
 def output_paths(name: str, split: str, num_beams: int, limit: int | None, force: bool) -> tuple[Path, Path, Path]:
-    """(output, English step, run record). devtest is written once: an existing output needs --force."""
-    if split == "devtest":
+    """(output, English step, run record). devtest and contrast are written once: an existing output needs --force.
+
+    contrast -> contrast/outputs/<system>.txt (+ .en.txt) and contrast/outputs/<system>.json, the layout of
+    contrast/README.md; contrast/contrast.py scores the .txt files and skips .en.txt.
+    """
+    if split in ("devtest", "contrast"):
         if limit:
-            sys.exit("--limit is only for dev pilots, not for devtest")
-        out = ROOT / "outputs" / f"{name}.txt"
+            sys.exit(f"--limit is only for dev pilots, not for {split}")
+        if split == "devtest":
+            out = ROOT / "outputs" / f"{name}.txt"
+            meta = ROOT / "results" / "meta" / f"{name}_devtest_b{num_beams}.json"
+        else:
+            out = ROOT / "contrast" / "outputs" / f"{name}.txt"
+            meta = out.with_suffix(".json")
         if out.exists() and not force:
-            sys.exit(f"{out} exists. devtest runs once per system; use --force only for a real rerun.")
-        meta = ROOT / "results" / "meta" / f"{name}_devtest_b{num_beams}.json"
+            sys.exit(f"{out} exists. {split} runs once per system; use --force only for a real rerun.")
     else:
         tag = f"_first{limit}" if limit else ""
         out = ROOT / "results" / "dev" / f"{name}_b{num_beams}{tag}.txt"
@@ -68,6 +85,11 @@ def output_paths(name: str, split: str, num_beams: int, limit: int | None, force
 
 
 def load_sources(split: str, src: str, limit: int | None) -> list[str]:
+    if split == "contrast":
+        path = ROOT / "contrast" / f"source.{FLORES[src]}"
+        if not path.exists():
+            sys.exit(f"{path} not found. Run: python contrast/contrast.py source")
+        return read_lines(path)
     path = ROOT / "data" / "flores" / f"{split}.{FLORES[src]}"
     if not path.exists():
         sys.exit(f"{path} not found. Run: python data/get_raw.py")

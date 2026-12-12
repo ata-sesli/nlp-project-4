@@ -57,6 +57,8 @@ def repo(tmp_path, monkeypatch):
     for split in ("dev", "devtest"):
         for lang in ("uzn_Latn", "tur_Latn", "eng_Latn"):
             (flores / f"{split}.{lang}").write_text("".join(f"{lang} {i}\n" for i in range(5)), encoding="utf-8")
+    (tmp_path / "contrast").mkdir()
+    (tmp_path / "contrast" / "source.uzn_Latn").write_text("".join(f"pair {i}\n" for i in range(4)), encoding="utf-8")
     monkeypatch.setattr(hf_mt, "ROOT", tmp_path)
     monkeypatch.setattr(hf_mt, "load_model", lambda model_id, dtype, device: (FakeModel(model_id),
                                                                             FakeTokenizer(model_id)))
@@ -119,3 +121,20 @@ def test_p2_dev_pilot_goes_to_results_dev(repo):
     out = lines(repo / "results" / "dev" / "P2_uz-tr_b4_first3.txt")
     assert out == [f"opus-mt-tc-big-en-tr|None|opus-mt-trk-en|None|uzn_Latn {i} extra extra" for i in range(3)]
     assert not (repo / "outputs").exists()
+
+
+def test_contrast_goes_to_contrast_outputs(repo):
+    m2m_translate.main(["--system", "M2M-P", "--direction", "uz-tr", "--split", "contrast"])
+    out = lines(repo / "contrast" / "outputs" / "M2M-P.txt")
+    assert len(out) == 4 and out[3].endswith("pair 3 extra extra")
+    assert len(lines(repo / "contrast" / "outputs" / "M2M-P.en.txt")) == 4   # English step, not scored
+    meta = json.loads((repo / "contrast" / "outputs" / "M2M-P.json").read_text(encoding="utf-8"))
+    assert (meta["split"], meta["sentences"], meta["num_beams"]) == ("contrast", 4, 4)
+    assert not (repo / "outputs").exists()
+    with pytest.raises(SystemExit, match="exists"):
+        m2m_translate.main(["--system", "M2M-P", "--direction", "uz-tr", "--split", "contrast"])
+
+
+def test_contrast_is_uz_tr_only(repo):
+    with pytest.raises(SystemExit, match="uz-tr"):
+        opus_translate.main(["--direction", "tr-uz", "--split", "contrast"])

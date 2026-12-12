@@ -15,10 +15,14 @@ Usage (from the repository root, on a GPU):
     # final run on devtest, once per system and direction
     python systems/m2m_translate.py --system M2M-D --direction uz-tr --split devtest
 
+    # contrast tests (contrast/README.md): 40 Uzbek sentences, uz-tr only, same settings
+    python systems/m2m_translate.py --system M2M-D --direction uz-tr --split contrast
+
 Files written:
     devtest -> outputs/<S>_<direction>.txt  (+ outputs/<S>_<direction>.en.txt for M2M-P)
                results/meta/<S>_<direction>_devtest_b<beams>.json  (model, revision, settings, GPU, date)
     dev     -> results/dev/<S>_<direction>_b<beams>[_first<N>].txt  (+ .en.txt, .json)
+    contrast -> contrast/outputs/<S>.txt  (+ <S>.en.txt for M2M-P, <S>.json run record)
 """
 
 import argparse
@@ -51,7 +55,7 @@ def main(argv=None) -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--system", choices=["M2M-D", "M2M-P"], required=True)
     p.add_argument("--direction", choices=["uz-tr", "tr-uz"], required=True)
-    p.add_argument("--split", choices=["dev", "devtest"], required=True)
+    p.add_argument("--split", choices=["dev", "devtest", "contrast"], required=True)
     p.add_argument("--num-beams", type=int, default=4)
     p.add_argument("--batch-size", type=int, default=16)
     p.add_argument("--model", default=DEFAULT_MODEL)
@@ -61,7 +65,7 @@ def main(argv=None) -> None:
     args = p.parse_args(argv)
 
     src, tgt = args.direction.split("-")
-    name = f"{args.system}_{args.direction}"
+    name = hf_mt.output_name(args.system, args.direction, args.split)
     out_path, en_path, meta_path = hf_mt.output_paths(name, args.split, args.num_beams, args.limit, args.force)
     sources = hf_mt.load_sources(args.split, src, args.limit)
     print(f"{name} on {args.split}: {len(sources)} sentences, beams={args.num_beams}")
