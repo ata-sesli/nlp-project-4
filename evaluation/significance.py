@@ -17,7 +17,7 @@ from evaluation.common import DEVTEST_SIZE, OUTPUTS, RESULTS, load_pair, normali
 
 # (baseline, tested system): pivot vs direct for each model family first (pivot = baseline), then the pairs the judge compares.
 PAIRS = [("P1", "D1"), ("P1", "P2"), ("L1-P", "L1-D"), ("M2M-P", "M2M-D"),
-         ("D1", "D2"), ("D2", "D3"), ("D2", "M"), ("D1", "M")]
+         ("D1", "D2"), ("D2", "D3"), ("D2", "M"), ("D1", "M"), ("P1", "D2"), ("D2", "L1-D")]
 DIRECTIONS = [("uz", "tr"), ("tr", "uz")]
 N_SAMPLES = 1000
 
