@@ -1,12 +1,15 @@
-# Fine-tuning NLLB-200 (systems D2 and M)
+# Fine-tuning NLLB-200 600M on our OPUS data
 
 Two systems of the project start from
 [facebook/nllb-200-distilled-600M](https://huggingface.co/facebook/nllb-200-distilled-600M) and are fine-tuned on
 `data/clean/train.tsv` (108,808 OPUS uz–tr pairs):
 
-- **D2**: one model per direction, Uzbek → Turkish and Turkish → Uzbek.
-- **M**: one model that learns both directions. Every pair is used twice, once per direction, and the target
+- **Fine-tuned NLLB, one model per direction**: one model for Uzbek → Turkish and one for Turkish → Uzbek.
+- **Fine-tuned NLLB, both directions in one model**: every pair is used twice, once per direction, and the target
   language tag (`tur_Latn` / `uzn_Latn`) tells the model which way to translate.
+
+File names use the team's short ids: `D2` for the per-direction models (`D2_uz-tr`, `D2_tr-uz`) and `M` for the
+two-direction model (`M_both`, `outputs/M_*`).
 
 Both are trained on an A100 with bf16. Settings are chosen on FLORES-200 **dev** only; FLORES-200 **devtest** is
 translated once per system, after the settings are final.
@@ -32,9 +35,9 @@ repository root:
 pip install -r requirements.txt
 python -c "from data.get_raw import get_flores; get_flores()"   # FLORES-200 only, not the OPUS/LID downloads
 
-python finetune/train.py --direction uz-tr --bf16                  # D2 uz->tr -> finetune/runs/D2_uz-tr/best
-python finetune/train.py --direction tr-uz --bf16                  # D2 tr->uz
-python finetune/train.py --direction both --eval_steps 1000 --bf16 # M
+python finetune/train.py --direction uz-tr --bf16                  # per-direction uz->tr -> finetune/runs/D2_uz-tr/best
+python finetune/train.py --direction tr-uz --bf16                  # per-direction tr->uz
+python finetune/train.py --direction both --eval_steps 1000 --bf16 # both directions in one model
 
 python finetune/translate.py --model finetune/runs/D2_uz-tr/best --direction uz-tr \
     --input contrast/source.uzn_Latn --output contrast/outputs/D2.txt
@@ -47,7 +50,8 @@ python finetune/push_to_hub.py --run_name D2_uz-tr --repo_id akifkulll/nllb-600m
 ```
 
 Every translation run writes a record next to its output (`outputs/D2_uz-tr.txt` -> `outputs/D2_uz-tr.json`):
-model, decoding settings (beam 4, max_new_tokens, forced target tag), seed, date (UTC), hardware and library versions.
+model (Hugging Face id and revision), decoding settings (beam 4, max_new_tokens, forced target tag), seed, date (UTC),
+hardware and library versions.
 Training summaries (`finetune/logs/<run>.json`) carry the start and end time of the run.
 
 `python finetune/train.py --help` lists every option. `--max_steps`, `--max_train_pairs` and `--flores_limit` are for
@@ -63,10 +67,10 @@ quick checks only.
 | effective batch | 32 (the reported runs used 16 × 2 on a 40 GB A100; 32 × 1 also fits on 80 GB). The dev-loss pass uses batch 16 (`--loss_eval_batch_size`) because its full-vocabulary logits are large | |
 | epochs | at most 3, with early stopping | |
 | max_len | 192 tokens; longer pairs are **dropped**, not truncated | see below |
-| evaluation | FLORES-200 dev chrF, greedy decoding, at step 0 and every 500 steps (1000 for M) | step 0 is the model before fine-tuning, the baseline every later score is compared with |
+| evaluation | FLORES-200 dev chrF, greedy decoding, at step 0 and every 500 steps (1000 for the two-direction model) | step 0 is the model before fine-tuning, the baseline every later score is compared with |
 | early stopping | after 4 evaluations without a better chrF | the best checkpoint is expected early (see below), so later epochs mostly cost time |
 | checkpoint kept | only the best one (`runs/<run>/best`); if step 0 stays best it is the base model | |
-| M score | mean chrF of the two directions | |
+| score of the two-direction model | mean chrF of the two directions | |
 | precision, seed | bf16 mixed precision (A100), seed 42 | |
 | final decoding | beam 4, max_new_tokens 256, target language forced as the first token | |
 
@@ -89,13 +93,13 @@ to keep falling while FLORES-200 chrF peaks early; the runs show exactly that (s
 
 | Run | Examples after the length filter | Steps per epoch | At most (3 epochs) | Evaluations | Measured time |
 |---|---:|---:|---:|---|---|
-| D2 uz-tr | 108,668 | 3,396 | 10,188 | step 0 + every 500 | 23.7 min (stopped at 3,500) |
-| D2 tr-uz | 108,668 | 3,396 | 10,188 | step 0 + every 500 | 57.3 min (stopped at 8,500) |
-| M (both) | 217,336 | 6,792 | 20,376 | step 0 + every 1000, both directions | 47.9 min (stopped at 7,000) |
+| per direction, uz→tr | 108,668 | 3,396 | 10,188 | step 0 + every 500 | 23.7 min (stopped at 3,500) |
+| per direction, tr→uz | 108,668 | 3,396 | 10,188 | step 0 + every 500 | 57.3 min (stopped at 8,500) |
+| both directions | 217,336 | 6,792 | 20,376 | step 0 + every 1000, both directions | 47.9 min (stopped at 7,000) |
 
 Training ran at about 4 steps per second, 2.5 including the evaluations (about 1.2 minutes per FLORES-200 dev
-evaluation, 2.4 for M with both directions). All runs use the full training file, religious data included, so that
-D2, M and D3 are trained on the same data.
+evaluation, 2.4 for the two-direction model). All runs use the full training file, religious data included, so that
+the fine-tuned NLLB models and our LSTM are trained on the same data.
 
 ## Implementation notes (transformers 5.27)
 
@@ -114,26 +118,28 @@ beam 4, run once per system after the settings were fixed.
 
 | Run | dev chrF, step 0 | dev chrF, best (step) | devtest BLEU | devtest chrF | Hugging Face |
 |---|---:|---:|---:|---:|---|
-| D2 uz-tr | 46.35 | 48.08 (1,500) | 15.11 | 48.83 | [akifkulll/nllb-600m-uz-tr-opus](https://huggingface.co/akifkulll/nllb-600m-uz-tr-opus) |
-| D2 tr-uz | 45.83 | 49.11 (6,500) | 13.47 | 50.27 | [akifkulll/nllb-600m-tr-uz-opus](https://huggingface.co/akifkulll/nllb-600m-tr-uz-opus) |
-| M uz-tr | 46.35 | 47.86 (3,000) | 14.75 | 48.49 | [akifkulll/nllb-600m-uz-tr-bidirectional](https://huggingface.co/akifkulll/nllb-600m-uz-tr-bidirectional) |
-| M tr-uz | 45.83 | 48.45 (3,000) | 12.58 | 49.78 | (same model) |
+| per direction, uz→tr | 46.35 | 48.08 (1,500) | 15.11 | 48.83 | [akifkulll/nllb-600m-uz-tr-opus](https://huggingface.co/akifkulll/nllb-600m-uz-tr-opus) |
+| per direction, tr→uz | 45.83 | 49.11 (6,500) | 13.47 | 50.27 | [akifkulll/nllb-600m-tr-uz-opus](https://huggingface.co/akifkulll/nllb-600m-tr-uz-opus) |
+| both directions, uz→tr | 46.35 | 47.86 (3,000) | 14.75 | 48.49 | [akifkulll/nllb-600m-uz-tr-bidirectional](https://huggingface.co/akifkulll/nllb-600m-uz-tr-bidirectional) |
+| both directions, tr→uz | 45.83 | 48.45 (3,000) | 12.58 | 49.78 | (same model) |
 
 - BLEU: `nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.6.0`
 - chrF: `nrefs:1|case:mixed|eff:yes|nc:6|nw:0|space:no|version:2.6.0`
 - These are the numbers of the notebook's sacreBLEU call, used in the model cards; the team's results table comes from
-  the shared scoring script. The devtest score of NLLB without fine-tuning is the D1 system there.
+  the shared scoring script. The devtest score of NLLB without fine-tuning is "NLLB-200 600M direct" there.
 
 | Run | Training | Steps (of at most 3 epochs) | Best step | Stopped early |
 |---|---|---:|---:|---|
-| D2 uz-tr | A100 40 GB, bf16, 23.7 min | 3,500 of 10,188 | 1,500 | yes |
-| D2 tr-uz | A100 40 GB, bf16, 57.3 min | 8,500 of 10,188 | 6,500 | yes |
-| M | A100 40 GB, bf16, 47.9 min | 7,000 of 20,376 | 3,000 | yes |
+| per direction, uz→tr | A100 40 GB, bf16, 23.7 min | 3,500 of 10,188 | 1,500 | yes |
+| per direction, tr→uz | A100 40 GB, bf16, 57.3 min | 8,500 of 10,188 | 6,500 | yes |
+| both directions | A100 40 GB, bf16, 47.9 min | 7,000 of 20,376 | 3,000 | yes |
 
 Trained on 9–10 December 2026 with effective batch 32 (16 × 2). The devtest and contrast translations were made on
 10 December 2026 on an NVIDIA L4 (fp32, beam 4, max_new_tokens 256); each output's run record (`outputs/*.json`,
-`contrast/outputs/*.json`) has the details. Its `model` field is the checkpoint folder on Colab
-(`runs/<run>/best`), the same weights that were uploaded to the Hugging Face repository in the table.
+`contrast/outputs/*.json`) has the details. Its `model` and `model_revision` fields name the Hugging Face repository
+and commit in the table; `checkpoint` is the Colab folder (`runs/<run>/best`) those weights were uploaded from. A
+check on 12 December 2026 re-translated the 40 contrast sentences on CPU from the Hugging Face models: all 40 lines
+match the committed outputs for both models.
 
 What the runs show:
 
@@ -143,9 +149,11 @@ What the runs show:
   epochs. Early stopping ended all three runs before the third epoch.
 - The dev loss (on the OPUS dev split) keeps falling after FLORES chrF stops improving: the model keeps fitting the
   OPUS style, which no longer helps on FLORES. This is why checkpoints are chosen on FLORES chrF and not on loss.
-- M is within 0.5 chrF of D2 in both directions on devtest, with one model instead of two.
+- The two-direction model is within 0.5 chrF of the per-direction models in both directions on devtest, with one
+  model instead of two.
 - BLEU (13–15) is much lower than chrF (49–50): both languages are agglutinative, and BLEU counts *okula* and
   *okulda* as different words.
-- Contrast tests (`python contrast/contrast.py score`): D2 passes 18 of 20 pairs, M 17. Both fail one negation pair
+- Contrast tests (`python contrast/contrast.py score`): the per-direction model passes 18 of 20 pairs, the
+  two-direction model 17. Both fail one negation pair
   (*o'qimaydi* → *okumamıştır*, wrong tense) and one tense pair, where *akam* (my elder brother) also becomes
-  *kardeşim*; M also loses one *siz/sen* difference.
+  *kardeşim*; the two-direction model also loses one *siz/sen* difference.
