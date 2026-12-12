@@ -44,6 +44,9 @@ def repo(tmp_path, monkeypatch):
     for split in ("dev", "devtest"):
         for lang in ("uzn_Latn", "tur_Latn", "eng_Latn"):
             (flores / f"{split}.{lang}").write_text("".join(f"{lang} {i}\n" for i in range(30)), encoding="utf-8")
+    contrast = tmp_path / "contrast"
+    contrast.mkdir()
+    (contrast / "source.uzn_Latn").write_text("".join(f"contrast {i}\n" for i in range(40)), encoding="utf-8")
     monkeypatch.setattr(lt, "ROOT", tmp_path)
     return tmp_path
 
@@ -93,3 +96,18 @@ def test_cache_key_changes_with_prompt():
     a = lt.cache_key("direct", 0, "m", "prompt A", "text")
     assert a == lt.cache_key("direct", 0, "m", "prompt A", "text")
     assert a != lt.cache_key("direct", 0, "m", "prompt B", "text")
+
+
+def test_contrast_pivot(repo):
+    client = FakeClient()
+    assert lt.main(["--system", "L1-P", "--direction", "uz-tr", "--split", "contrast", "--rpm", "0"], client) == 0
+    assert len(client.calls) == 80                    # 40 sentences, 2 calls each
+    out = (repo / "contrast" / "outputs" / "L1-P.txt").read_text(encoding="utf-8").splitlines()
+    en = (repo / "contrast" / "outputs" / "L1-P.en.txt").read_text(encoding="utf-8").splitlines()
+    assert len(out) == len(en) == 40 and out[1] == "Turkish: English: contrast 1 more more"
+    meta = json.loads((repo / "contrast" / "outputs" / "L1-P.json").read_text(encoding="utf-8"))
+    assert meta["input"] == "contrast/source.uzn_Latn" and meta["sentences"] == 40
+    with pytest.raises(SystemExit):                   # runs once, like devtest
+        lt.main(["--system", "L1-P", "--direction", "uz-tr", "--split", "contrast"], FakeClient())
+    with pytest.raises(SystemExit):                   # uz-tr only
+        lt.main(["--system", "L1-D", "--direction", "tr-uz", "--split", "contrast"], FakeClient())

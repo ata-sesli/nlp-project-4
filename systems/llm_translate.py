@@ -17,12 +17,16 @@ Usage (from the repository root; the key comes only from the environment):
     # final run on devtest, once per system and direction
     python systems/llm_translate.py --system L1-D --direction uz-tr --split devtest
 
+    # Ata's contrast test (contrast/source.uzn_Latn, 40 sentences, uz-tr only), same model and settings
+    python systems/llm_translate.py --system L1-D --direction uz-tr --split contrast
+
 If a run stops (network, Ctrl+C, credit used up), run the same command again:
 every answer is saved in runs/llm_cache/ (gitignored, it holds test sentences)
 and finished lines are not asked again.
 
 Files written:
     devtest -> outputs/<S>_<direction>.txt  (+ outputs/<S>_<direction>.en.txt for L1-P)
+    contrast -> contrast/outputs/<S>.txt (+ .en.txt for L1-P) and contrast/outputs/<S>.json (run record)
     dev     -> results/dev/<S>_<direction>[_first<N>].txt  (+ .en.txt for L1-P)
     devtest -> results/meta/<S>_<direction>_devtest.json  (model, prompt, settings, counts)
     dev     -> results/dev/<S>_<direction>[_first<N>].json  (same record; results/dev/ is not committed)
@@ -261,7 +265,8 @@ def main(argv: list[str] | None = None, client=None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--system", choices=["L1-D", "L1-P"], required=True)
     p.add_argument("--direction", choices=["uz-tr", "tr-uz"], required=True)
-    p.add_argument("--split", choices=["dev", "devtest"], required=True)
+    p.add_argument("--split", choices=["dev", "devtest", "contrast"], required=True,
+                   help="contrast = Ata's contrast test (contrast/source.uzn_Latn, uz-tr only)")
     p.add_argument("--limit", type=int, default=0, help="first N lines only (dev pilot; not allowed on devtest)")
     p.add_argument("--workers", type=int, default=8, help="parallel requests")
     p.add_argument("--rpm", type=float, default=100, help="at most this many requests a minute")
@@ -273,23 +278,28 @@ def main(argv: list[str] | None = None, client=None) -> int:
 
     import openai
 
-    if args.limit and args.split == "devtest":
-        sys.exit("--limit is for dev pilots only; devtest always runs all 1,012 lines.")
+    if args.limit and args.split != "dev":
+        sys.exit("--limit is for dev pilots only; devtest and contrast always run every line.")
+    if args.split == "contrast" and args.direction != "uz-tr":
+        sys.exit("The contrast test is uz-tr only (contrast/README.md).")
     src_short, tgt_short = args.direction.split("-")
     name = f"{args.system}_{args.direction}"
 
-    if args.split == "devtest":
-        out_path = ROOT / "outputs" / f"{name}.txt"
+    if args.split in ("devtest", "contrast"):
+        out_path = (ROOT / "outputs" / f"{name}.txt" if args.split == "devtest"
+                    else ROOT / "contrast" / "outputs" / f"{args.system}.txt")
         if out_path.exists() and not args.force:
-            sys.exit(f"{out_path} exists. devtest runs once per system; use --force only for a real rerun.")
+            sys.exit(f"{out_path} exists. {args.split} runs once per system; use --force only for a real rerun.")
     else:
         suffix = f"_first{args.limit}" if args.limit else ""
         out_path = ROOT / "results" / "dev" / f"{name}{suffix}.txt"
     en_path = out_path.with_suffix(".en.txt")
 
-    src_path = ROOT / "data" / "flores" / f"{args.split}.{LANG[src_short]}"
+    src_path = (ROOT / "contrast" / "source.uzn_Latn" if args.split == "contrast"
+                else ROOT / "data" / "flores" / f"{args.split}.{LANG[src_short]}")
     if not src_path.exists():
-        sys.exit(f"{src_path} not found. Run: python data/get_raw.py")
+        sys.exit(f"{src_path} not found. " + ("Run: git pull" if args.split == "contrast"
+                                              else "Run: python data/get_raw.py"))
     sources = src_path.read_text(encoding="utf-8").split("\n")
     if sources and sources[-1] == "":
         sources.pop()
@@ -364,9 +374,12 @@ def main(argv: list[str] | None = None, client=None) -> int:
         "prompt_tokens_this_run": tr.prompt_tokens, "completion_tokens_this_run": tr.completion_tokens,
         "seconds_this_run": round(seconds),
     }
-    # devtest record goes to results/meta/ (committed); a dev pilot's record stays next to its output.
+    # devtest record goes to results/meta/ (committed); a contrast or dev record sits next to its output.
     meta_path = (ROOT / "results" / "meta" / f"{name}_devtest.json" if args.split == "devtest"
                  else out_path.with_suffix(".json"))
+    if args.split == "contrast":
+        meta["input"] = "contrast/source.uzn_Latn"
+        meta["output"] = f"contrast/outputs/{args.system}.txt"
     meta_path.parent.mkdir(parents=True, exist_ok=True)
     meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"run record: {meta_path.relative_to(ROOT)}")

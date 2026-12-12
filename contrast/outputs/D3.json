@@ -1,0 +1,29 @@
+{
+  "system": "D3",
+  "direction": "uz-tr",
+  "model": "LSTM encoder-decoder + Bahdanau attention (from scratch), one model for both directions",
+  "hf_repo": "Waxech/d3-lstm-bahdanau-uz-tr",
+  "hf_revision": "1a1171f5ba35e81479378f885fc05569bbc13223",
+  "model_file": "runs/d3_hf/d3_model.pt",
+  "model_sha256": "74289bb51bc55a8f9799227521fdbe2892dab06900e6697ac8866a8d1d3c69b1",
+  "spm": "runs/d3_hf/spm.model",
+  "spm_sha256": "9071d057388f554608ca949c3b0b816326fe46df80806c9818b8ea8460d3ab1e",
+  "input": "contrast/source.uzn_Latn",
+  "input_sha256": "a08896308f8250a332d808a56cdfba4e4b341b0bc8da46a39d580a2725c1081f",
+  "output": "contrast/outputs/D3.txt",
+  "decoding": {
+    "beam": 4,
+    "alpha": 1.0,
+    "do_sample": false,
+    "max_len_rule": "min(250, 2 * source subwords + 10)",
+    "dtype": "float32"
+  },
+  "lines": 40,
+  "empty": 0,
+  "hit_length_limit": 0,
+  "device": "cpu",
+  "torch": "2.15.0+cpu",
+  "python": "3.14.5",
+  "date_utc": "2026-12-12T11:47:00Z",
+  "seconds": 5.4
+}
