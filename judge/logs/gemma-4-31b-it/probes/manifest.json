@@ -28,11 +28,11 @@
     "only_human": false,
     "limit": null
   },
-  "started_utc": "2026-12-10T15:59:59Z",
+  "started_utc": "2026-12-12T15:40:51Z",
   "environment": {
     "python": "3.13.18",
     "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
-    "date_utc": "2026-12-10T15:59:59Z",
+    "date_utc": "2026-12-12T15:40:51Z",
     "openai": "2.54.0",
     "torch": "2.11.0+cpu",
     "sentencepiece": "0.2.2",
@@ -40,7 +40,7 @@
     "datasets": "4.8.5",
     "numpy": "2.1.3"
   },
-  "finished_utc": "2026-12-10T17:14:30Z",
+  "finished_utc": "2026-12-12T15:44:17Z",
   "status": "incomplete",
   "answers_per_round": {
     "1": 159,
@@ -48,9 +48,9 @@
     "3": 159
   },
   "errors_per_round": {
-    "1": 5,
-    "2": 3,
-    "3": 3
+    "1": 3,
+    "2": 1,
+    "3": 1
   },
   "missing_answers": 6,
   "stop_reason": null

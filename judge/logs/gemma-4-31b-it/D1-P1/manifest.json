@@ -14,7 +14,7 @@
   "prompt_version": "74423394a54a",
   "facts_mode": "given",
   "facts_file": "facts/gemma-4-31b-it.jsonl",
-  "facts_file_sha256": "533a610a2f7aa3a3e212f0715e9b8321972c425853803b349467163dc745872a",
+  "facts_file_sha256": "f4994b7bf4800a6910fc3eaf3a52ddffc8429a5270a615e380d18ce90b5c89c5",
   "pairs_file": "pairs/D1-P1/pairs.jsonl",
   "pairs_sha256": "039c382c86909229f49ab3c1e50eb80c7d55c66e3750f5308d77eabf2767c25b",
   "rounds": [
@@ -28,11 +28,11 @@
     "only_human": false,
     "limit": null
   },
-  "started_utc": "2026-12-10T17:31:24Z",
+  "started_utc": "2026-12-12T15:28:37Z",
   "environment": {
     "python": "3.13.18",
     "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
-    "date_utc": "2026-12-10T17:31:24Z",
+    "date_utc": "2026-12-12T15:28:37Z",
     "openai": "2.54.0",
     "torch": "2.11.0+cpu",
     "sentencepiece": "0.2.2",
@@ -40,7 +40,7 @@
     "datasets": "4.8.5",
     "numpy": "2.1.3"
   },
-  "finished_utc": "2026-12-10T22:08:34Z",
+  "finished_utc": "2026-12-12T15:38:50Z",
   "status": "complete",
   "answers_per_round": {
     "1": 400,
@@ -48,9 +48,9 @@
     "3": 400
   },
   "errors_per_round": {
-    "1": 15,
-    "2": 12,
-    "3": 12
+    "1": 7,
+    "2": 4,
+    "3": 4
   },
   "missing_answers": 0,
   "stop_reason": null

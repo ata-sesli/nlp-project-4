@@ -1,0 +1,86 @@
+{
+  "created_utc": "2026-12-12T15:44:32Z",
+  "judge": {
+    "provider": "openai-compatible",
+    "preset": "gemini",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "model": "gemma-4-31b-it",
+    "temperature": "provider default",
+    "reasoning_effort": "provider default",
+    "max_tokens": "provider default",
+    "json_mode": "object",
+    "system_prompt": "system message"
+  },
+  "prompt_version": "74423394a54a",
+  "logs": "logs/gemma-4-31b-it/D2-D3",
+  "comparisons": [
+    "D2~D3"
+  ],
+  "summary": {
+    "D2~D3|tr-uz": {
+      "pairs": 200,
+      "identical": 0,
+      "D2_wins": 194,
+      "D3_wins": 2,
+      "ties": 0,
+      "review": 4,
+      "coverage": 0.98,
+      "net_preference": 0.96,
+      "net_preference_ci95": [
+        0.9158402813965607,
+        0.9904317612212349
+      ],
+      "D2_share_of_wins": 0.9897959183673469,
+      "D2_share_of_wins_ci95": [
+        0.9735449735449735,
+        1.0
+      ],
+      "order_consistent": 0.985,
+      "flags": {
+        "order_inconsistent": 3,
+        "position_bias_first": 2,
+        "reference_inconsistent": 13,
+        "position_bias_second": 1,
+        "reference_conflict": 1
+      },
+      "D2_kept_all_critical_facts": 0.41,
+      "D3_kept_all_critical_facts": 0.005
+    },
+    "D2~D3|uz-tr": {
+      "pairs": 200,
+      "identical": 0,
+      "D2_wins": 193,
+      "D3_wins": 1,
+      "ties": 0,
+      "review": 6,
+      "coverage": 0.97,
+      "net_preference": 0.96,
+      "net_preference_ci95": [
+        0.9270833333333334,
+        0.9854386520332067
+      ],
+      "D2_share_of_wins": 0.9948453608247423,
+      "D2_share_of_wins_ci95": [
+        0.9835164835164835,
+        1.0
+      ],
+      "order_consistent": 0.975,
+      "flags": {
+        "reference_inconsistent": 15,
+        "order_inconsistent": 5,
+        "position_bias_first": 2,
+        "judge_error": 4,
+        "reference_conflict": 1
+      },
+      "D2_kept_all_critical_facts": 0.48743718592964824,
+      "D3_kept_all_critical_facts": 0.01507537688442211
+    }
+  },
+  "incomplete_pairs": [],
+  "failed_answers": [
+    "uz-tr|D2~D3|557",
+    "uz-tr|D2~D3|581",
+    "uz-tr|D2~D3|653",
+    "uz-tr|D2~D3|734"
+  ]
+}

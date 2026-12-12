@@ -251,3 +251,15 @@ def test_flores200_from_the_release_tar(tmp_path):
     assert record["dataset"] == "FLORES-200" and record["splits"]["devtest"]["articles"] == 338
     with pytest.raises(SystemExit):
         flores.main(["--out", str(out), "--tar", str(tar_path)])    # wrong SHA-256 without --any-sha
+
+
+def test_critical_facts_accept_ids_written_as_objects():
+    # Gemma lists fact ids as strings; Flash-Lite sometimes writes {"id": "f1", ...} (final run, 12 Dec)
+    from judge.unseal_and_score import kept_all_critical
+    crit = {"f1", "f2"}
+    assert kept_all_critical({"changed": [{"id": "f1", "note": "x"}], "missing": [], "errors": []}, crit) is False
+    assert kept_all_critical({"changed": [{"id": "f3"}], "missing": ["f9"], "errors": []}, crit) is True
+    assert kept_all_critical({"changed": ["f2"], "missing": [], "errors": []}, crit) is False
+    assert kept_all_critical({"changed": [], "missing": [], "errors": [{"severity": "critical"}]}, crit) is False
+    assert kept_all_critical({"changed": [], "missing": [], "errors": ["free text"]}, crit) is True
+    assert kept_all_critical("not an object", crit) is None

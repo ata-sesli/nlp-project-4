@@ -1,0 +1,81 @@
+{
+  "created_utc": "2026-12-12T15:44:33Z",
+  "judge": {
+    "provider": "openai-compatible",
+    "preset": "cerebras",
+    "base_url": "https://api.cerebras.ai/v1",
+    "model": "gpt-oss-120b",
+    "temperature": "provider default",
+    "reasoning_effort": "provider default",
+    "max_tokens": "provider default",
+    "json_mode": "object",
+    "system_prompt": "system message"
+  },
+  "prompt_version": "74423394a54a",
+  "logs": "logs/gpt-oss-120b/D1-P1",
+  "comparisons": [
+    "D1~P1"
+  ],
+  "summary": {
+    "D1~P1|tr-uz": {
+      "pairs": 100,
+      "identical": 1,
+      "D1_wins": 29,
+      "P1_wins": 24,
+      "ties": 8,
+      "review": 39,
+      "coverage": 0.61,
+      "net_preference": 0.05,
+      "net_preference_ci95": [
+        -0.09808823529411764,
+        0.2021715554637469
+      ],
+      "D1_share_of_wins": 0.5471698113207547,
+      "D1_share_of_wins_ci95": [
+        0.4073286052009456,
+        0.6885336976320582
+      ],
+      "order_consistent": 0.7575757575757576,
+      "flags": {
+        "order_inconsistent": 24,
+        "reference_inconsistent": 16,
+        "reference_conflict": 15,
+        "position_bias_second": 5,
+        "position_bias_first": 10
+      },
+      "D1_kept_all_critical_facts": 0.2222222222222222,
+      "P1_kept_all_critical_facts": 0.26262626262626265
+    },
+    "D1~P1|uz-tr": {
+      "pairs": 100,
+      "identical": 0,
+      "D1_wins": 29,
+      "P1_wins": 27,
+      "ties": 9,
+      "review": 35,
+      "coverage": 0.65,
+      "net_preference": 0.02,
+      "net_preference_ci95": [
+        -0.13131313131313133,
+        0.17
+      ],
+      "D1_share_of_wins": 0.5178571428571429,
+      "D1_share_of_wins_ci95": [
+        0.38458333333333333,
+        0.6508116883116882
+      ],
+      "order_consistent": 0.75,
+      "flags": {
+        "order_inconsistent": 25,
+        "reference_conflict": 10,
+        "reference_inconsistent": 21,
+        "position_bias_second": 4,
+        "position_bias_first": 5
+      },
+      "D1_kept_all_critical_facts": 0.28,
+      "P1_kept_all_critical_facts": 0.27
+    }
+  },
+  "incomplete_pairs": [],
+  "failed_answers": []
+}

@@ -1,0 +1,87 @@
+{
+  "created_utc": "2026-12-12T15:44:29Z",
+  "judge": {
+    "provider": "openai-compatible",
+    "preset": "gemini",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "model": "gemma-4-31b-it",
+    "temperature": "provider default",
+    "reasoning_effort": "provider default",
+    "max_tokens": "provider default",
+    "json_mode": "object",
+    "system_prompt": "system message"
+  },
+  "prompt_version": "74423394a54a",
+  "logs": "logs/gemma-4-31b-it/D1-D2",
+  "comparisons": [
+    "D1~D2"
+  ],
+  "summary": {
+    "D1~D2|tr-uz": {
+      "pairs": 200,
+      "identical": 2,
+      "D1_wins": 52,
+      "D2_wins": 108,
+      "ties": 8,
+      "review": 32,
+      "coverage": 0.84,
+      "net_preference": -0.28,
+      "net_preference_ci95": [
+        -0.3948984771573604,
+        -0.16585365853658537
+      ],
+      "D1_share_of_wins": 0.325,
+      "D1_share_of_wins_ci95": [
+        0.25640243902439025,
+        0.3965758192332404
+      ],
+      "order_consistent": 0.9040404040404041,
+      "flags": {
+        "order_inconsistent": 19,
+        "position_bias_first": 12,
+        "reference_inconsistent": 31,
+        "reference_conflict": 13,
+        "judge_error": 1,
+        "position_bias_second": 1
+      },
+      "D1_kept_all_critical_facts": 0.18181818181818182,
+      "D2_kept_all_critical_facts": 0.30303030303030304
+    },
+    "D1~D2|uz-tr": {
+      "pairs": 200,
+      "identical": 4,
+      "D1_wins": 56,
+      "D2_wins": 93,
+      "ties": 14,
+      "review": 37,
+      "coverage": 0.815,
+      "net_preference": -0.185,
+      "net_preference_ci95": [
+        -0.30210700757575754,
+        -0.0656483173442973
+      ],
+      "D1_share_of_wins": 0.37583892617449666,
+      "D1_share_of_wins_ci95": [
+        0.2945104754230459,
+        0.45517370046320127
+      ],
+      "order_consistent": 0.8724489795918368,
+      "flags": {
+        "reference_conflict": 12,
+        "reference_inconsistent": 36,
+        "order_inconsistent": 25,
+        "position_bias_second": 4,
+        "position_bias_first": 14,
+        "judge_error": 2
+      },
+      "D1_kept_all_critical_facts": 0.20512820512820512,
+      "D2_kept_all_critical_facts": 0.3384615384615385
+    }
+  },
+  "incomplete_pairs": [],
+  "failed_answers": [
+    "uz-tr|D1~D2|350",
+    "uz-tr|D1~D2|648",
+    "tr-uz|D1~D2|307"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "created_utc": "2026-12-12T15:44:27Z",
+  "judge": {
+    "provider": "openai-compatible",
+    "preset": "gemini",
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai/",
+    "model": "gemini-3.5-flash-lite",
+    "temperature": "provider default",
+    "reasoning_effort": "provider default",
+    "max_tokens": "provider default",
+    "json_mode": "object",
+    "system_prompt": "system message"
+  },
+  "prompt_version": "74423394a54a",
+  "logs": "logs/gemini-3.5-flash-lite/D1-P1",
+  "comparisons": [
+    "D1~P1"
+  ],
+  "summary": {
+    "D1~P1|tr-uz": {
+      "pairs": 100,
+      "identical": 1,
+      "D1_wins": 39,
+      "P1_wins": 26,
+      "ties": 5,
+      "review": 30,
+      "coverage": 0.7,
+      "net_preference": 0.13,
+      "net_preference_ci95": [
+        -0.02971039603960396,
+        0.2842481203007517
+      ],
+      "D1_share_of_wins": 0.6,
+      "D1_share_of_wins_ci95": [
+        0.4761709601873536,
+        0.7205882352941176
+      ],
+      "order_consistent": 0.797979797979798,
+      "flags": {
+        "order_inconsistent": 20,
+        "position_bias_first": 8,
+        "reference_conflict": 7,
+        "position_bias_second": 3,
+        "judge_unsure": 3,
+        "reference_inconsistent": 6
+      },
+      "D1_kept_all_critical_facts": 0.29292929292929293,
+      "P1_kept_all_critical_facts": 0.24242424242424243
+    },
+    "D1~P1|uz-tr": {
+      "pairs": 100,
+      "identical": 0,
+      "D1_wins": 27,
+      "P1_wins": 31,
+      "ties": 3,
+      "review": 39,
+      "coverage": 0.61,
+      "net_preference": -0.04,
+      "net_preference_ci95": [
+        -0.20202020202020202,
+        0.11342415316642109
+      ],
+      "D1_share_of_wins": 0.46551724137931033,
+      "D1_share_of_wins_ci95": [
+        0.3225669764898852,
+        0.6
+      ],
+      "order_consistent": 0.74,
+      "flags": {
+        "order_inconsistent": 26,
+        "position_bias_first": 15,
+        "reference_conflict": 11,
+        "reference_inconsistent": 8,
+        "judge_unsure": 2
+      },
+      "D1_kept_all_critical_facts": 0.35,
+      "P1_kept_all_critical_facts": 0.32
+    }
+  },
+  "incomplete_pairs": [],
+  "failed_answers": []
+}

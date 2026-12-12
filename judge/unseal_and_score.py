@@ -41,12 +41,24 @@ def critical_ids(pair: dict, rec: dict | None, facts_map: dict | None) -> set | 
 
 def kept_all_critical(analysis: dict | None, crit: set | None) -> bool | None:
     """Binary pass (Week 12 slide 32): no critical fact changed or missing, no critical error."""
-    if analysis is None or crit is None:
+    if not isinstance(analysis, dict) or crit is None:
         return None
-    lost = set(analysis.get("changed") or []) | set(analysis.get("missing") or [])
+    lost = set(_fact_ids(analysis.get("changed"))) | set(_fact_ids(analysis.get("missing")))
     if lost & crit:
         return False
-    return not any(e.get("severity") == "critical" for e in analysis.get("errors") or [])
+    return not any(isinstance(e, dict) and e.get("severity") == "critical" for e in analysis.get("errors") or [])
+
+
+def _fact_ids(items) -> list:
+    """Fact ids from a judge's list. Most answers give plain ids ("f1"); some judges (Flash-Lite) give
+    objects like {"id": "f1", ...}: their id is used."""
+    out = []
+    for x in items or []:
+        if isinstance(x, dict):
+            x = x.get("id") or x.get("fact_id") or x.get("fact")
+        if isinstance(x, (str, int)):
+            out.append(str(x))
+    return out
 
 
 def score_probes(args, pairs, verdicts, out: Path):

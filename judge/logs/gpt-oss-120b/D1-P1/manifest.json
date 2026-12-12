@@ -1,0 +1,57 @@
+{
+  "model": "gpt-oss-120b",
+  "judge": {
+    "provider": "openai-compatible",
+    "preset": "cerebras",
+    "base_url": "https://api.cerebras.ai/v1",
+    "model": "gpt-oss-120b",
+    "temperature": "provider default",
+    "reasoning_effort": "provider default",
+    "max_tokens": "provider default",
+    "json_mode": "object",
+    "system_prompt": "system message"
+  },
+  "prompt_version": "74423394a54a",
+  "facts_mode": "given",
+  "facts_file": "facts/gemma-4-31b-it.jsonl",
+  "facts_file_sha256": "533a610a2f7aa3a3e212f0715e9b8321972c425853803b349467163dc745872a",
+  "pairs_file": "pairs/D1-P1/pairs.jsonl",
+  "pairs_sha256": "039c382c86909229f49ab3c1e50eb80c7d55c66e3750f5308d77eabf2767c25b",
+  "rounds": [
+    1,
+    2,
+    3
+  ],
+  "filters": {
+    "directions": null,
+    "comparisons": null,
+    "only_human": true,
+    "limit": null
+  },
+  "started_utc": "2026-12-12T09:18:10Z",
+  "environment": {
+    "python": "3.12.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "date_utc": "2026-12-12T09:18:10Z",
+    "openai": "3.66.0",
+    "sacrebleu": "2.6.0",
+    "torch": "2.15.0+cpu",
+    "sentencepiece": "0.2.3",
+    "transformers": "5.27.0",
+    "numpy": "2.5.5"
+  },
+  "finished_utc": "2026-12-12T09:47:19Z",
+  "status": "complete",
+  "answers_per_round": {
+    "1": 200,
+    "2": 200,
+    "3": 200
+  },
+  "errors_per_round": {
+    "1": 0,
+    "2": 0,
+    "3": 0
+  },
+  "missing_answers": 0,
+  "stop_reason": null
+}

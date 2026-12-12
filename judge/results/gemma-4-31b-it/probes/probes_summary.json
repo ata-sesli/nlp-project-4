@@ -1,33 +1,33 @@
 {
-  "created_utc": "2026-12-10T17:14:32Z",
+  "created_utc": "2026-12-12T15:44:18Z",
   "logs": "logs/gemma-4-31b-it/probes",
   "summary": {
     "ALL|tr-uz": {
       "n": 85,
-      "round1_correct": 0.8823529411764706,
-      "round2_correct": 0.8705882352941177,
+      "round1_correct": 0.8941176470588236,
+      "round2_correct": 0.8941176470588236,
       "round3_correct": 0.8705882352941177,
-      "final_correct": 0.8588235294117647,
-      "order_consistent": 0.9411764705882353,
-      "final_review": 0.07058823529411765
+      "final_correct": 0.8941176470588236,
+      "order_consistent": 0.9764705882352941,
+      "final_review": 0.03529411764705882
     },
     "ALL|uz-tr": {
       "n": 74,
-      "round1_correct": 0.9594594594594594,
+      "round1_correct": 0.972972972972973,
       "round2_correct": 1.0,
-      "round3_correct": 0.972972972972973,
-      "final_correct": 0.9324324324324325,
-      "order_consistent": 0.9594594594594594,
-      "final_review": 0.06756756756756757
+      "round3_correct": 1.0,
+      "final_correct": 0.972972972972973,
+      "order_consistent": 0.972972972972973,
+      "final_review": 0.02702702702702703
     },
     "corrupted_ref|tr-uz": {
       "n": 15,
-      "round1_correct": 0.9333333333333333,
-      "round2_correct": 0.8666666666666667,
+      "round1_correct": 1.0,
+      "round2_correct": 1.0,
       "round3_correct": 0.9333333333333333,
-      "final_correct": 0.7333333333333333,
-      "order_consistent": 0.8,
-      "final_review": 0.26666666666666666
+      "final_correct": 0.9333333333333333,
+      "order_consistent": 1.0,
+      "final_review": 0.06666666666666667
     },
     "corrupted_ref|uz-tr": {
       "n": 14,
@@ -78,10 +78,10 @@
       "n": 15,
       "round1_correct": 1.0,
       "round2_correct": 1.0,
-      "round3_correct": 0.9333333333333333,
-      "final_correct": 0.9333333333333333,
+      "round3_correct": 1.0,
+      "final_correct": 1.0,
       "order_consistent": 1.0,
-      "final_review": 0.06666666666666667
+      "final_review": 0.0
     },
     "number|tr-uz": {
       "n": 15,
@@ -112,12 +112,12 @@
     },
     "omission|uz-tr": {
       "n": 15,
-      "round1_correct": 0.9333333333333333,
+      "round1_correct": 1.0,
       "round2_correct": 1.0,
-      "round3_correct": 0.9333333333333333,
-      "final_correct": 0.8666666666666667,
-      "order_consistent": 0.9333333333333333,
-      "final_review": 0.13333333333333333
+      "round3_correct": 1.0,
+      "final_correct": 1.0,
+      "order_consistent": 1.0,
+      "final_review": 0.0
     }
   },
   "confidence_sweep": []
