@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FLORES = {"uz": "uzn_Latn", "tr": "tur_Latn", "en": "eng_Latn"}
 MAX_LEN = 256
+SEED_NOTE = "beam search without sampling is deterministic; no seed was set and none is needed"
 
 
 def translate(texts, model, tokenizer, device, *, num_beams, batch_size, forced_bos=None, prefix="", label=""):
@@ -136,6 +137,7 @@ def run_record(*, system, direction, split, models, revisions, args, device, sec
         "model_revision": revisions[0] if len(revisions) == 1 else revisions,
         "num_beams": args.num_beams, "do_sample": False, "dtype": args.dtype, "batch_size": args.batch_size,
         "max_length": MAX_LEN,
+        "seed": None, "seed_note": SEED_NOTE,
         "gpu": torch.cuda.get_device_name(0) if device == "cuda" else "cpu",
         "torch": torch.__version__, "transformers": transformers.__version__,
         "seconds": round(seconds), "sentences": sentences,

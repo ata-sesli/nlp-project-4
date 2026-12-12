@@ -9,6 +9,8 @@
   "dtype": "float32",
   "batch_size": 16,
   "max_length": 256,
+  "seed": null,
+  "seed_note": "beam search without sampling is deterministic; no seed was set and none is needed",
   "gpu": "cpu",
   "torch": "2.15.0+cpu",
   "transformers": "5.27.0",

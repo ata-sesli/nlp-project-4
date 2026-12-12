@@ -81,6 +81,7 @@ def test_m2m_direct_devtest_writes_output_and_record(repo):
     assert meta["model"] == "facebook/m2m100_418M" and meta["model_revision"] == "rev-m2m100_418M"
     assert (meta["num_beams"], meta["max_length"], meta["sentences"]) == (4, 256, 5)
     assert meta["date_utc"].endswith("Z")
+    assert meta["seed"] is None and "deterministic" in meta["seed_note"]   # beam search, no sampling
 
 
 def test_m2m_pivot_goes_through_english(repo):

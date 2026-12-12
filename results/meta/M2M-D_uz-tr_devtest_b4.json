@@ -9,6 +9,8 @@
   "dtype": "float32",
   "batch_size": 16,
   "max_length": 256,
+  "seed": null,
+  "seed_note": "beam search without sampling is deterministic; no seed was set and none is needed",
   "gpu": "NVIDIA A100-SXM4-40GB",
   "torch": "2.14.1+cu130",
   "transformers": "5.27.0",
