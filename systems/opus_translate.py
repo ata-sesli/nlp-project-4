@@ -11,11 +11,13 @@ Usage (from the repository root, on a GPU):
 
     python systems/opus_translate.py --direction uz-tr --split dev
     python systems/opus_translate.py --direction uz-tr --split devtest
+    python systems/opus_translate.py --direction uz-tr --split contrast   # contrast tests, uz-tr only
 
 Files written:
     devtest -> outputs/P2_<direction>.txt + outputs/P2_<direction>.en.txt
                results/meta/P2_<direction>_devtest_b<beams>.json  (both models and revisions, settings, GPU, date)
     dev     -> results/dev/P2_<direction>_b<beams>[_first<N>].txt  (+ .en.txt, .json)
+    contrast -> contrast/outputs/P2.txt + P2.en.txt + P2.json
 """
 
 import argparse
@@ -37,7 +39,7 @@ MODELS = {
 def main(argv=None) -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--direction", choices=["uz-tr", "tr-uz"], required=True)
-    p.add_argument("--split", choices=["dev", "devtest"], required=True)
+    p.add_argument("--split", choices=["dev", "devtest", "contrast"], required=True)
     p.add_argument("--num-beams", type=int, default=4)
     p.add_argument("--batch-size", type=int, default=16)
     p.add_argument("--dtype", choices=["float32", "float16", "bfloat16"], default="float32")
@@ -46,7 +48,7 @@ def main(argv=None) -> None:
     args = p.parse_args(argv)
 
     src, tgt = args.direction.split("-")
-    name = f"{SYSTEM}_{args.direction}"
+    name = hf_mt.output_name(SYSTEM, args.direction, args.split)
     out_path, en_path, meta_path = hf_mt.output_paths(name, args.split, args.num_beams, args.limit, args.force)
     sources = hf_mt.load_sources(args.split, src, args.limit)
     print(f"{name} on {args.split}: {len(sources)} sentences, beams={args.num_beams}")

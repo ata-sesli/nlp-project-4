@@ -1,0 +1,18 @@
+{
+  "system": "M2M-P",
+  "direction": "uz-tr",
+  "split": "contrast",
+  "model": "facebook/m2m100_418M",
+  "model_revision": "55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636",
+  "num_beams": 4,
+  "do_sample": false,
+  "dtype": "float32",
+  "batch_size": 16,
+  "max_length": 256,
+  "gpu": "cpu",
+  "torch": "2.15.0+cpu",
+  "transformers": "5.27.0",
+  "seconds": 15,
+  "sentences": 40,
+  "date_utc": "2026-12-12T11:31:58Z"
+}
