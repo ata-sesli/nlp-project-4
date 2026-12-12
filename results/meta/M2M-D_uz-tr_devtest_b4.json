@@ -1,0 +1,18 @@
+{
+  "system": "M2M-D",
+  "direction": "uz-tr",
+  "split": "devtest",
+  "model": "facebook/m2m100_418M",
+  "model_revision": "55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636",
+  "num_beams": 4,
+  "do_sample": false,
+  "dtype": "float32",
+  "batch_size": 16,
+  "max_length": 256,
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.27.0",
+  "seconds": 237,
+  "sentences": 1012,
+  "date_utc": "2026-12-11T21:38:36Z"
+}
