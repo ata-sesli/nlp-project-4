@@ -1,9 +1,10 @@
 {
-  "created_utc": "2026-12-12T15:44:20Z",
+  "created_utc": "2026-12-12T20:13:00Z",
   "comparison": "D1~P1",
   "raters": {
     "Enes": "human",
     "Serhat": "human",
+    "Abdurakhmon": "human",
     "gemini-3.5-flash-lite": "judge",
     "gemma-4-31b-it": "judge",
     "gpt-oss-120b": "judge",
@@ -59,6 +60,42 @@
               12,
               8,
               1
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "rater_1": "Enes",
+          "rater_2": "Abdurakhmon",
+          "all_labels": {
+            "items": 0
+          },
+          "decided_only": {
+            "items": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
             ],
             [
               0,
@@ -294,6 +331,42 @@
         },
         {
           "rater_1": "Serhat",
+          "rater_2": "Abdurakhmon",
+          "all_labels": {
+            "items": 0
+          },
+          "decided_only": {
+            "items": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "rater_1": "Serhat",
           "rater_2": "gemini-3.5-flash-lite",
           "all_labels": {
             "items": 99,
@@ -513,6 +586,150 @@
               0,
               0,
               1
+            ]
+          ]
+        },
+        {
+          "rater_1": "Abdurakhmon",
+          "rater_2": "gemini-3.5-flash-lite",
+          "all_labels": {
+            "items": 0
+          },
+          "decided_only": {
+            "items": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "rater_1": "Abdurakhmon",
+          "rater_2": "gemma-4-31b-it",
+          "all_labels": {
+            "items": 0
+          },
+          "decided_only": {
+            "items": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "rater_1": "Abdurakhmon",
+          "rater_2": "gpt-oss-120b",
+          "all_labels": {
+            "items": 0
+          },
+          "decided_only": {
+            "items": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "rater_1": "Abdurakhmon",
+          "rater_2": "majority",
+          "all_labels": {
+            "items": 0
+          },
+          "decided_only": {
+            "items": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
             ]
           ]
         },
@@ -960,6 +1177,42 @@
         },
         {
           "rater_1": "Enes",
+          "rater_2": "Abdurakhmon",
+          "all_labels": {
+            "items": 0
+          },
+          "decided_only": {
+            "items": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "rater_1": "Enes",
           "rater_2": "gemini-3.5-flash-lite",
           "all_labels": {
             "items": 0
@@ -1104,6 +1357,42 @@
         },
         {
           "rater_1": "Serhat",
+          "rater_2": "Abdurakhmon",
+          "all_labels": {
+            "items": 0
+          },
+          "decided_only": {
+            "items": 0
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "rater_1": "Serhat",
           "rater_2": "gemini-3.5-flash-lite",
           "all_labels": {
             "items": 0
@@ -1243,6 +1532,230 @@
               0,
               0,
               0
+            ]
+          ]
+        },
+        {
+          "rater_1": "Abdurakhmon",
+          "rater_2": "gemini-3.5-flash-lite",
+          "all_labels": {
+            "items": 99,
+            "agreement": 0.35353535353535354,
+            "kappa": 0.08253692441355344,
+            "kappa_ci95": [
+              -0.043288090225904255,
+              0.20825125132020006
+            ],
+            "agreement_ci95": [
+              0.2653061224489796,
+              0.4479166666666667
+            ]
+          },
+          "decided_only": {
+            "items": 57,
+            "agreement": 0.5789473684210527,
+            "kappa": 0.28971962616822433,
+            "kappa_ci95": [
+              0.0771849466515252,
+              0.49207095294051817
+            ],
+            "agreement_ci95": [
+              0.4628295668549906,
+              0.7037037037037037
+            ]
+          },
+          "confusion": [
+            [
+              15,
+              8,
+              1,
+              16
+            ],
+            [
+              8,
+              16,
+              0,
+              11
+            ],
+            [
+              3,
+              4,
+              2,
+              1
+            ],
+            [
+              6,
+              5,
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "rater_1": "Abdurakhmon",
+          "rater_2": "gemma-4-31b-it",
+          "all_labels": {
+            "items": 99,
+            "agreement": 0.46464646464646464,
+            "kappa": 0.1858805275407292,
+            "kappa_ci95": [
+              0.05697286245946937,
+              0.3106493554495325
+            ],
+            "agreement_ci95": [
+              0.37373737373737376,
+              0.5578947368421052
+            ]
+          },
+          "decided_only": {
+            "items": 74,
+            "agreement": 0.581081081081081,
+            "kappa": 0.24564288063137119,
+            "kappa_ci95": [
+              0.05606347377660751,
+              0.42633484425779544
+            ],
+            "agreement_ci95": [
+              0.4729542042042042,
+              0.684931506849315
+            ]
+          },
+          "confusion": [
+            [
+              20,
+              16,
+              0,
+              4
+            ],
+            [
+              9,
+              22,
+              0,
+              4
+            ],
+            [
+              4,
+              2,
+              1,
+              3
+            ],
+            [
+              9,
+              2,
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "rater_1": "Abdurakhmon",
+          "rater_2": "gpt-oss-120b",
+          "all_labels": {
+            "items": 99,
+            "agreement": 0.36363636363636365,
+            "kappa": 0.1325452016689847,
+            "kappa_ci95": [
+              0.017339454934169763,
+              0.24874221443894026
+            ],
+            "agreement_ci95": [
+              0.27835051546391754,
+              0.4536082474226804
+            ]
+          },
+          "decided_only": {
+            "items": 51,
+            "agreement": 0.6078431372549019,
+            "kappa": 0.34362934362934355,
+            "kappa_ci95": [
+              0.10228996627050416,
+              0.5599846457998283
+            ],
+            "agreement_ci95": [
+              0.47058823529411764,
+              0.7346938775510204
+            ]
+          },
+          "confusion": [
+            [
+              15,
+              9,
+              0,
+              16
+            ],
+            [
+              7,
+              12,
+              3,
+              13
+            ],
+            [
+              0,
+              1,
+              4,
+              5
+            ],
+            [
+              6,
+              3,
+              0,
+              5
+            ]
+          ]
+        },
+        {
+          "rater_1": "Abdurakhmon",
+          "rater_2": "majority",
+          "all_labels": {
+            "items": 99,
+            "agreement": 0.37373737373737376,
+            "kappa": 0.11492429704397981,
+            "kappa_ci95": [
+              -0.000875947778592509,
+              0.23953383215446708
+            ],
+            "agreement_ci95": [
+              0.2899664948453608,
+              0.46464646464646464
+            ]
+          },
+          "decided_only": {
+            "items": 56,
+            "agreement": 0.5714285714285714,
+            "kappa": 0.2525027808676306,
+            "kappa_ci95": [
+              0.01333740213509911,
+              0.4669703783885429
+            ],
+            "agreement_ci95": [
+              0.43859649122807015,
+              0.6964285714285714
+            ]
+          },
+          "confusion": [
+            [
+              14,
+              10,
+              0,
+              16
+            ],
+            [
+              9,
+              16,
+              0,
+              10
+            ],
+            [
+              3,
+              2,
+              2,
+              3
+            ],
+            [
+              7,
+              2,
+              0,
+              5
             ]
           ]
         },
@@ -1583,7 +2096,40 @@
           ]
         }
       ],
-      "human_reference": []
+      "human_reference": [
+        {
+          "human": "Abdurakhmon",
+          "judge": "gemini-3.5-flash-lite",
+          "human_decided": 85,
+          "coverage": 0.6705882352941176,
+          "agrees_over_decided": 0.5789473684210527,
+          "correct_over_all": 0.38823529411764707
+        },
+        {
+          "human": "Abdurakhmon",
+          "judge": "gemma-4-31b-it",
+          "human_decided": 85,
+          "coverage": 0.8705882352941177,
+          "agrees_over_decided": 0.581081081081081,
+          "correct_over_all": 0.5058823529411764
+        },
+        {
+          "human": "Abdurakhmon",
+          "judge": "gpt-oss-120b",
+          "human_decided": 85,
+          "coverage": 0.6,
+          "agrees_over_decided": 0.6078431372549019,
+          "correct_over_all": 0.36470588235294116
+        },
+        {
+          "human": "Abdurakhmon",
+          "judge": "majority",
+          "human_decided": 85,
+          "coverage": 0.6588235294117647,
+          "agrees_over_decided": 0.5714285714285714,
+          "correct_over_all": 0.3764705882352941
+        }
+      ]
     }
   }
 }

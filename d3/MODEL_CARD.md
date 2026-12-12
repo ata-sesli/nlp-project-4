@@ -14,9 +14,9 @@ tags:
 - turkish
 ---
 
-# D3: LSTM + Bahdanau attention, Uzbek ↔ Turkish (trained from scratch)
+# LSTM + Bahdanau attention, Uzbek ↔ Turkish (trained from scratch)
 
-System D3 of our COE025 Project 4 (machine translation, Uzbek ↔ Turkish, direct vs pivot through English).
+Our own model in COE025 Project 4 (machine translation, Uzbek ↔ Turkish, direct vs pivot through English).
 It is a small recurrent model trained from scratch on one parallel corpus. We compare it with NLLB-200
 (distilled 600M), a large pretrained model, on the same FLORES-200 test set. It is a course project, not a
 production translator.

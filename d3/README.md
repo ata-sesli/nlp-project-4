@@ -1,14 +1,14 @@
-# D3: LSTM + Bahdanau attention, trained from scratch (Enes)
+# LSTM + Bahdanau attention, trained from scratch (Enes)
 
-System **D3**: an LSTM encoder-decoder with Bahdanau (additive) attention, trained from scratch on the team's
+An LSTM encoder-decoder with Bahdanau (additive) attention, trained from scratch on the team's
 clean OPUS pairs (`data/clean/train.tsv`). One model translates both directions; the source sentence starts
-with a target tag, `<2tr>` or `<2uz>` (Johnson et al., 2017). It is the "own model" next to the NLLB systems.
+with a target tag, `<2tr>` or `<2uz>` (Johnson et al., 2017). It is the "own model" next to the NLLB systems; its short id in the team's file names is `D3`.
 The weights are on Hugging Face (`Waxech/d3-lstm-bahdanau-uz-tr`), not in git; the model card there is
 [MODEL_CARD.md](MODEL_CARD.md) with this run's numbers filled in.
 
 | File | What it does |
 |---|---|
-| `prepare_data.py` | `--team-data data/clean`: uses `train.tsv` as it is (no extra cleaning, so D3 trains on the same pairs as D2 and M) and trains the SentencePiece tokenizer. Warns if a FLORES-200 sentence is in the training data. The `--til-dir` mode (the old TIL plan) is kept but not used. |
+| `prepare_data.py` | `--team-data data/clean`: uses `train.tsv` as it is (no extra cleaning, so the LSTM trains on the same pairs as the fine-tuned NLLB models) and trains the SentencePiece tokenizer. Warns if a FLORES-200 sentence is in the training data. The `--til-dir` mode (the old TIL plan) is kept but not used. |
 | `text_norm.py` | Text fixes for the TIL mode only |
 | `batches.py` | Token-based batches, target tags, padding |
 | `model.py` | Encoder (2-layer bidirectional LSTM), attention, decoder (2-layer LSTM), beam search |
@@ -42,8 +42,8 @@ FLORES-200 devtest, beam 4, scored with the team's `evaluation/score.py`:
 | uz → tr | 5.55 | 35.07 |
 | tr → uz | 5.47 | 36.45 |
 
-The pretrained NLLB systems reach chrF 47.9–50.3 on the same sentences. The LLM judge prefers D2 over D3 in 193
-(uz → tr) and 194 (tr → uz) of 200 pairs, and D3 keeps 2 of the 20 contrast pairs: with 42M parameters and 109K
+The pretrained NLLB systems reach chrF 47.9–50.3 on the same sentences. The LLM judge prefers the fine-tuned NLLB over the
+LSTM in 193 (uz → tr) and 194 (tr → uz) of 200 pairs, and the LSTM keeps 2 of the 20 contrast pairs: with 42M parameters and 109K
 training pairs it often gets the basic meaning wrong. Run logs and the run record are in `results/`.
 
 ## Run it on Kaggle (about 6–9 hours)
