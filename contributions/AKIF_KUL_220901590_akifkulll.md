@@ -107,23 +107,25 @@ FLORES-200 devtest, beam 4, run once per system. Scored with sacreBLEU 2.6.0; th
 ## 5. Judge council
 
 - **Plan:** a council of judges from different companies next to Enes's Gemma judge (`judge/`). All judges use the same frozen prompt and 3 rounds, on the items that compare NLLB direct with NLLB through English and go to human review.
-- **Which judges.** Mistral's free plan has no API access (it answers 403/402). Cerebras's free tier offers only `gpt-oss-120b` and Qwen, and Qwen is excluded because it is one of our translators. With Enes's agreement the council is two judges:
-  - `gemma-4-31b-it` (Google), run by Enes;
+- **Which judges.** Mistral's free plan has no API access (it answers 403/402). Cerebras's free tier offers only `gpt-oss-120b` and Qwen, and Qwen is excluded because it is one of our translators.
+- **The final council has three judges from two companies**, and its verdict is their majority vote:
+  - `gemma-4-31b-it` (Google), the main judge, run by Enes;
+  - `gemini-3.5-flash-lite` (Google), the second judge, run by Enes;
   - `gpt-oss-120b` (OpenAI), run by me on the Cerebras API with `--rpm 5`.
 - **The run.** The gpt-oss run took three sessions (11–12 Dec) because of Cerebras's daily token limit; the judge script resumes where it stopped. All 600 calls were answered (200 items × 3 rounds), with no errors.
-- **Agreement** between the two judges, computed with `judge/agreement.py`. Identical pairs are left out; the intervals are 95% bootstrap intervals over articles.
+- **Agreement between my judge and the main judge** (gpt-oss vs Gemma), final run, from `judge/results/agreement/D1-P1/agreement.md` (`judge/agreement.py`). Identical pairs are left out; the intervals are 95% bootstrap intervals over articles.
 
 | Direction | Items | Raw agreement | Kappa, 4 labels | Items both decided | Kappa, decided only |
 |---|---:|---:|---:|---:|---:|
-| uz→tr | 100 | 0.55 | 0.36 [0.23, 0.49] | 50 | 0.86 [0.71, 0.96] |
-| tr→uz | 99 | 0.53 | 0.33 [0.20, 0.47] | 51 | 0.72 [0.54, 0.89] |
+| uz→tr | 100 | 0.56 | 0.383 [0.263, 0.500] | 54 | 0.865 [0.731, 0.966] |
+| tr→uz | 99 | 0.54 | 0.351 [0.229, 0.481] | 54 | 0.698 [0.527, 0.866] |
 
 - **What the agreement shows.**
-  - When both judges pick a winner, they rarely contradict each other: A against B in 1 uz→tr item and 4 tr→uz items.
+  - When both judges pick a winner, they rarely contradict each other: A against B in 1 uz→tr item and 5 tr→uz items.
   - Most disagreements are one judge deciding while the other answers "review". gpt-oss answers "review" more often.
   - So the "review" items are the ones to send to human voters.
 - **FLORES text stays out of the repository.** The logs and disagreement lists contain FLORES-200 text, so they went to Enes in a password-protected zip.
-- **My human votes.** I cast the human votes for the 100 Uzbek → Turkish items on Enes's voting page.
+- **My human votes.** I voted on the 100 Uzbek → Turkish items on Enes's voting page. 99 votes count: on item 5 I used a translation tool, so that vote was left out. The results tables name this voter `Serhat`, the voting-page slot planned before Serhat left; the votes are mine (`judge/README.md`).
 
 ## 6. Ready-made models taken over from Serhat
 
@@ -139,6 +141,7 @@ FLORES-200 devtest, beam 4, run once per system. Scored with sacreBLEU 2.6.0; th
 - **`systems/hf_mt.py`**: shared code for both scripts.
   - The decoding settings are the same as for NLLB direct and NLLB through English: beam 4, no sampling, at most 256 new tokens, inputs truncated at 256, batch 16, float32.
   - It runs devtest only once per system, and writes run records with the model revisions.
+  - The records say `"seed": null`: beam search without sampling is deterministic, so no seed is set. A check on 12 Dec ran M2M100 with seeds 0, 42 and 12345; all three gave the committed contrast output, 40 of 40 lines.
   - `--split contrast` translates the contrast sentences.
 - **`systems/colab_m2m_p2.ipynb`**: the run on a Colab A100 on 11 Dec.
   - First a 20-sentence dev check, then devtest once per system.
@@ -202,7 +205,7 @@ So the problem is the models' Uzbek. The examples below use the contrast-test se
 
 - tr→uz is better (chrF 27.81) and in the right language: 1,006 of 1,012 lines are Uzbek. There the two English-side models (`opus-mt-tr-en`, `opus-mt-en-trk`) are stronger, but the quality is still far below NLLB.
 - The settings were fixed before devtest, so no repetition penalty or other change was added afterwards.
-- Translating through English beats direct translation in M2M100 by about 1 chrF in both directions, the same winner as with NLLB. But both are far below NLLB.
+- In M2M100, translating through English beats direct translation by chrF in both directions (about 1 chrF; p = 0.001 in `results/significance.md`), as it does for NLLB in uz→tr. For NLLB in tr→uz the two routes are not significantly different by chrF, and the judges prefer direct. Both M2M100 routes are far below NLLB.
 
 ## 7. Tests
 
