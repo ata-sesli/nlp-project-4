@@ -13,8 +13,8 @@ significance tests, the results tables, the error analysis and the contrast test
   generation settings and the same code path, so the route (uz→en→tr or uz→tr) is the only difference. P1 saves its
   English step next to the translation.
 - Settings are chosen on FLORES-200 dev only. The script refuses to overwrite an existing devtest or contrast output,
-  so each system runs on devtest once, and it writes a run record (model, beams, dtype, GPU, library versions) to
-  `results/meta/`.
+  so each system runs on devtest once. It also writes a run record (model, beams, dtype, GPU, library versions):
+  devtest records go to `results/meta/`, contrast records to `contrast/outputs/` (`P1.json`, `D1.json`).
 - `--split contrast` translates the 40 contrast test sentences.
 
 ## 2. Runs
